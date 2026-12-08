@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 60% dominant */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  /* 30% secondary */
+  --secondary: #1e3a5f;
+  --secondary-foreground: #ffffff;
+  --border: #e2e8f0;
+  /* 10% accent */
+  --accent: #06b6d4;
+  --accent-foreground: #0b1220;
+  /* text */
+  --foreground: #0f172a;
+  --muted: #64748b;
+  /* status */
+  --present: #16a34a;
+  --late: #d97706;
+  --absent: #dc2626;
+
+  --font-display:
+    Inter, Spline Sans, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji,
+    Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono,
+    Courier New, monospace;
+  --font-rounded:
+    "SF Pro Rounded", "Hiragino Maru Gothic ProN", Meiryo, "MS PGothic",
+    sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+.dark:root {
+  --background: #0b1220;
+  --surface: #162033;
+  --secondary: #162033;
+  --secondary-foreground: #e2e8f0;
+  --border: #243049;
+  --accent: #22d3ee;
+  --accent-foreground: #0b1220;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --present: #4ade80;
+  --late: #fbbf24;
+  --absent: #f87171;
+}

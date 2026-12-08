@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* 60% - dominant */
+  --background: #f8fafc;
+  --surface: #ffffff;
+
+  /* 30% - secondary */
+  --secondary: #1e3a5f;
+  --secondary-foreground: #ffffff;
+  --border: #e2e8f0;
+
+  /* 10% - accent */
+  --accent: #06b6d4;
+  --accent-foreground: #0b1220;
+
+  /* text */
+  --foreground: #0f172a;
+  --muted: #64748b;
+
+  /* attendance status */
+  --present: #16a34a;
+  --late: #d97706;
+  --absent: #dc2626;
+}
+
+.dark {
+  /* 60% - dominant */
+  --background: #0b1220;
+  --surface: #162033;
+
+  /* 30% - secondary */
+  --secondary: #162033;
+  --secondary-foreground: #e2e8f0;
+  --border: #243049;
+
+  /* 10% - accent */
+  --accent: #22d3ee;
+  --accent-foreground: #0b1220;
+
+  /* text */
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+
+  /* attendance status */
+  --present: #4ade80;
+  --late: #fbbf24;
+  --absent: #f87171;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-present: var(--present);
+  --color-late: var(--late);
+  --color-absent: var(--absent);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, Arial, Helvetica, sans-serif;
+}
