@@ -4,130 +4,65 @@
 
 :root {
   /* Brand colors */
-  --primary: #4aac4e;
-  --primary-light: #66bb6a;
-  --primary-dark: #388e3c;
-  --accent: #4aac4e;
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --accent: #2563eb;
 
-  /* Base colors */
-  --background: #f8faf9;
-  --foreground: #172b1b;
+  /* 60% - Main background */
+  --background: #f5f8ff;
+  --foreground: #17243a;
 
-  /* Surfaces */
-  --surface: #ffffff;
+  /* 30% - Secondary surfaces */
   --card: #ffffff;
-  --card-light: #f1f5f2;
-  --hover: #edf7ee;
-
-  /* Borders */
-  --border: #e2e8e9;
-  --border-light: #cbd5ce;
-
-  /* Text */
-  --text: #172b1b;
-  --text-secondary: #374b3a;
-  --muted: #68796b;
-  --muted-dark: #94a398;
-
-  /* Sidebar */
-  --sidebar: #183b20;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-hover: #24532d;
+  --border: #e2e8f0;
+  --muted: #64748b;
 
   /* Status colors */
-  --success: #388e3c;
+  --success: #16a34a;
   --warning: #d97706;
   --danger: #dc2626;
-  --live: #e11d48;
-
-  /* Subtle brand background */
-  --primary-subtle: #e1f2e2;
 }
 
 .dark {
   /* Brand colors */
-  --primary: #4aac4e;
-  --primary-light: #66bb6a;
-  --primary-dark: #388e3c;
-  --accent: #4aac4e;
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-dark: #2563eb;
+  --accent: #3b82f6;
 
-  /* Base colors */
-  --background: #101310;
-  --foreground: #e8eee8;
+  /* 60% - Main background */
+  --background: #0b1220;
+  --foreground: #e8eef8;
 
-  /* Surfaces */
-  --surface: #151a15;
-  --card: #1a201a;
-  --card-light: #222922;
-  --hover: #293329;
-
-  /* Borders */
-  --border: #2c352d;
-  --border-light: #3b493c;
-
-  /* Text */
-  --text: #e8eee8;
-  --text-secondary: #c5d0c5;
-  --muted: #929e92;
-  --muted-dark: #687568;
-
-  /* Sidebar */
-  --sidebar: #101310;
-  --sidebar-foreground: #e8eee8;
-  --sidebar-hover: #202820;
+  /* 30% - Secondary surfaces */
+  --card: #151f32;
+  --border: #26344b;
+  --muted: #94a3b8;
 
   /* Status colors */
-  --success: #66bb6a;
-  --warning: #f0b44d;
-  --danger: #ef7373;
-  --live: #ef7373;
-
-  /* Subtle brand background */
-  --primary-subtle: #1b3020;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
 }
 
 @theme inline {
-  /* Brand */
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
   --color-accent: var(--accent);
 
-  /* Base */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Surfaces */
-  --color-surface: var(--surface);
   --color-card: var(--card);
-  --color-card-light: var(--card-light);
-  --color-hover: var(--hover);
-
-  /* Borders */
   --color-border: var(--border);
-  --color-border-light: var(--border-light);
-
-  /* Text */
-  --color-text: var(--text);
-  --color-text-secondary: var(--text-secondary);
   --color-muted: var(--muted);
-  --color-muted-dark: var(--muted-dark);
 
-  /* Sidebar */
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-hover: var(--sidebar-hover);
-
-  /* Status */
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --color-live: var(--live);
 
-  /* Subtle backgrounds */
-  --color-primary-subtle: var(--primary-subtle);
-
-  /* Typography */
   --font-sans: var(--font-poppins);
 }
 
@@ -139,12 +74,11 @@ html,
 body {
   min-height: 100%;
   background: var(--background);
-  color: var(--text);
+  color: var(--foreground);
   font-family: var(--font-poppins), sans-serif;
   font-size: 14px;
 }
 
-/* Hide scrollbar */
 .scrollbar-hide {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -154,7 +88,6 @@ body {
   display: none;
 }
 
-/* Custom scrollbar */
 .scrollbar-custom {
   overflow-y: auto;
   scrollbar-width: thin;
@@ -182,7 +115,6 @@ body {
   display: none;
 }
 
-/* Yellow scrollbar */
 .scrollbar-yellow {
   overflow-y: auto;
 }

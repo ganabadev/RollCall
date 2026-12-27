@@ -13,7 +13,7 @@ const dummyData = [
 export default function Home() {
   return (
     <main className="grid min-h-screen grid-cols-1 text-white md:grid-cols-2">
-      <section className="relative isolate flex flex-col gap-14 overflow-hidden bg-linear-to-br from-primary-dark via-primary to-[#163d20] p-8 md:p-12">
+      <section className="relative flex flex-col p-8 overflow-hidden isolate gap-14 bg-linear-to-br from-primary-dark/95 via-primary to-primary/30 md:p-12">
         <div className="absolute inset-0 -z-10 bg-black/10" />
 
         <div className="flex items-center gap-2">
@@ -38,7 +38,7 @@ export default function Home() {
             Less roll call.
           </h1>
 
-          <p className="text-white/80">
+          <p className="text-white/70">
             A simpler way to manage attendance. <br />A little more time for
             what really matters.
           </p>
@@ -59,10 +59,10 @@ export default function Home() {
               </div>
 
               <div>
-                <p className="font-semibold text-gray-900">
+                <p className="font-semibold text-black">
                   One scan. You’re here.
                 </p>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-muted">
                   Attendance, made effortless.
                 </p>
               </div>
@@ -88,17 +88,17 @@ export default function Home() {
                 {["ET", "NW", "OJ"].map((initials) => (
                   <div
                     key={initials}
-                    className="flex items-center justify-center text-xs font-semibold text-gray-700 bg-gray-100 border-2 border-white rounded-full h-9 w-9"
+                    className="flex items-center justify-center w-8 h-8 text-xs font-semibold border-2 rounded-full border-primary/10 bg-primary"
                   >
                     {initials}
                   </div>
                 ))}
               </div>
 
-              <p className="text-xs text-gray-500">+42 students checked in</p>
+              <p className="text-xs text-muted">+42 students checked in</p>
             </div>
 
-            <div className="absolute top-0 flex items-center gap-2 px-4 py-3 text-white w-60 left-40 rounded-xl bg-primary rotate-4">
+            <div className="absolute top-0 flex items-center gap-2 px-4 py-3 w-60 left-40 rounded-xl bg-primary rotate-4">
               <span className="flex items-center justify-center rounded-full w-7 h-7 bg-white/20">
                 <ShieldKeyhole size={15} />
               </span>
@@ -113,7 +113,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="z-10 space-y-3 text-white/80">
+        <div className="z-10 space-y-3 text-white/70">
           {dummyData.map((data) => (
             <div key={data.id} className="flex items-center gap-4">
               <Check size={15} />
