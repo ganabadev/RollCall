@@ -1,8 +1,14 @@
+"use client";
+
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+
 import { Check, ShieldKeyhole } from "lucide-react";
 
 import { ThemeToggleCompact } from "@/components/toggle-theme";
-import logo from "@/public/images/logo2.png";
+import Signin from "./signin";
+import CreateAccount from "./create-account";
+import ForgotPassword from "./forgot-password";
 
 const dummyData = [
   { id: 1, label: "Less admin, more impact" },
@@ -10,16 +16,18 @@ const dummyData = [
   { id: 3, label: "A workspace that’s yours" },
 ];
 
-export default function Home() {
+export default function AuthPage() {
+  const searchParams = useSearchParams();
+  const mode = searchParams.get("mode") || "signin";
   return (
-    <main className="grid min-h-screen grid-cols-1 text-white md:grid-cols-2">
-      <section className="relative flex flex-col p-8 overflow-hidden isolate gap-14 bg-linear-to-br from-primary-dark/95 via-primary to-primary/30 md:p-12">
+    <main className="grid min-h-screen grid-cols-1 md:grid-cols-2">
+      <section className="relative flex flex-col p-8 overflow-hidden text-white isolate gap-14 bg-linear-to-br from-primary-dark/95 via-primary to-primary/30 md:p-12">
         <div className="absolute inset-0 -z-10 bg-black/10" />
 
         <div className="flex items-center gap-2">
           <div className="p-1 rounded-md bg-primary/70">
             <Image
-              src={logo}
+              src="https://res.cloudinary.com/ganaba/image/upload/v1798387673/logo_jn1qy8.png"
               alt="RollCall logo"
               width={28}
               height={28}
@@ -130,14 +138,30 @@ export default function Home() {
         <div className="absolute rounded-full top-6 right-6 bg-primary/20 w-50 h-50" />
       </section>
 
-      <section className="relative flex items-center justify-center p-8 min-h-125 bg-background">
-        <div className="absolute right-6 top-6">
-          <ThemeToggleCompact />
-        </div>
+      <section className="flex items-center justify-center p-8 min-h-125 bg-background">
+        <div className="space-y-8">
+          <div className="w-10 p-1 rounded-md bg-primary">
+            <Image
+              src="https://res.cloudinary.com/ganaba/image/upload/v1798387673/logo_jn1qy8.png"
+              alt="RollCall logo"
+              width={28}
+              height={28}
+              priority
+              className="object-contain"
+            />
+          </div>
 
-        <h1 className="text-3xl font-bold text-foreground">
-          Attendance dashboard
-        </h1>
+          <div className="space-y-4">
+            <h1 className="text-5xl font-black">Welcome back.</h1>
+            <p className="text-muted">
+              A little less admin. A little more possibility.
+            </p>
+          </div>
+
+          {mode === "signin" && <Signin />}
+          {mode === "create-account" && <CreateAccount />}
+          {mode === "forgot-password" && <ForgotPassword />}
+        </div>
       </section>
     </main>
   );
