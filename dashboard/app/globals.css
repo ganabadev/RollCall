@@ -3,73 +3,204 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* 60% - dominant */
-  --background: #f8fafc;
+  /* Brand colors */
+  --primary: #4aac4e;
+  --primary-light: #66bb6a;
+  --primary-dark: #388e3c;
+  --accent: #4aac4e;
+
+  /* Base colors */
+  --background: #f8faf9;
+  --foreground: #172b1b;
+
+  /* Surfaces */
   --surface: #ffffff;
+  --card: #ffffff;
+  --card-light: #f1f5f2;
+  --hover: #edf7ee;
 
-  /* 30% - secondary */
-  --secondary: #1e3a5f;
-  --secondary-foreground: #ffffff;
-  --border: #e2e8f0;
+  /* Borders */
+  --border: #e2e8e9;
+  --border-light: #cbd5ce;
 
-  /* 10% - accent */
-  --accent: #06b6d4;
-  --accent-foreground: #0b1220;
+  /* Text */
+  --text: #172b1b;
+  --text-secondary: #374b3a;
+  --muted: #68796b;
+  --muted-dark: #94a398;
 
-  /* text */
-  --foreground: #0f172a;
-  --muted: #64748b;
+  /* Sidebar */
+  --sidebar: #183b20;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-hover: #24532d;
 
-  /* attendance status */
-  --present: #16a34a;
-  --late: #d97706;
-  --absent: #dc2626;
+  /* Status colors */
+  --success: #388e3c;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --live: #e11d48;
+
+  /* Subtle brand background */
+  --primary-subtle: #e1f2e2;
 }
 
 .dark {
-  /* 60% - dominant */
-  --background: #0b1220;
-  --surface: #162033;
+  /* Brand colors */
+  --primary: #4aac4e;
+  --primary-light: #66bb6a;
+  --primary-dark: #388e3c;
+  --accent: #4aac4e;
 
-  /* 30% - secondary */
-  --secondary: #162033;
-  --secondary-foreground: #e2e8f0;
-  --border: #243049;
+  /* Base colors */
+  --background: #101310;
+  --foreground: #e8eee8;
 
-  /* 10% - accent */
-  --accent: #22d3ee;
-  --accent-foreground: #0b1220;
+  /* Surfaces */
+  --surface: #151a15;
+  --card: #1a201a;
+  --card-light: #222922;
+  --hover: #293329;
 
-  /* text */
-  --foreground: #e2e8f0;
-  --muted: #94a3b8;
+  /* Borders */
+  --border: #2c352d;
+  --border-light: #3b493c;
 
-  /* attendance status */
-  --present: #4ade80;
-  --late: #fbbf24;
-  --absent: #f87171;
+  /* Text */
+  --text: #e8eee8;
+  --text-secondary: #c5d0c5;
+  --muted: #929e92;
+  --muted-dark: #687568;
+
+  /* Sidebar */
+  --sidebar: #101310;
+  --sidebar-foreground: #e8eee8;
+  --sidebar-hover: #202820;
+
+  /* Status colors */
+  --success: #66bb6a;
+  --warning: #f0b44d;
+  --danger: #ef7373;
+  --live: #ef7373;
+
+  /* Subtle brand background */
+  --primary-subtle: #1b3020;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-border: var(--border);
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-present: var(--present);
-  --color-late: var(--late);
-  --color-absent: var(--absent);
 
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
+  /* Base */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Surfaces */
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-light: var(--card-light);
+  --color-hover: var(--hover);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+
+  /* Text */
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-live: var(--live);
+
+  /* Subtle backgrounds */
+  --color-primary-subtle: var(--primary-subtle);
+
+  /* Typography */
+  --font-sans: var(--font-poppins);
 }
 
+html {
+  font-size: 14px;
+}
+
+html,
 body {
+  min-height: 100%;
   background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 14px;
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar */
+.scrollbar-custom {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 9999px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+.scrollbar-custom::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Yellow scrollbar */
+.scrollbar-yellow {
+  overflow-y: auto;
+}
+
+.scrollbar-yellow::-webkit-scrollbar {
+  width: 1px;
+}
+
+.scrollbar-yellow::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-yellow::-webkit-scrollbar-thumb {
+  background: #f3be47;
+}
+
+.scrollbar-yellow::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
