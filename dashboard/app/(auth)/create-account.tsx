@@ -62,7 +62,7 @@ export default function CreateAccount() {
       </div>
 
       <form className="space-y-8">
-        <div className="min-h-72 space-y-8">
+        <div className="space-y-8 min-h-72">
           {step === 1 && (
             <>
               <Input
@@ -97,7 +97,7 @@ export default function CreateAccount() {
                 placeholder="Your institution name"
               />
 
-              <div className="flex w-full flex-col gap-4 sm:flex-row">
+              <div className="flex flex-col w-full gap-4 sm:flex-row">
                 <SelectInput
                   width="w-full"
                   name="institutionType"
@@ -153,7 +153,7 @@ export default function CreateAccount() {
                 placeholder="Enter your password"
               />
 
-              <div className="flex w-full flex-col gap-4 sm:flex-row">
+              <div className="flex flex-col w-full gap-4 sm:flex-row">
                 <Input
                   icon={<Mail size={15} />}
                   type="email"
@@ -173,7 +173,7 @@ export default function CreateAccount() {
           {step === 4 && (
             <div className="space-y-5">
               {/* Personal Information */}
-              <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+              <section className="p-5 space-y-4 border rounded-xl border-border bg-card">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <UserRound size={18} className="text-primary" />
@@ -213,7 +213,7 @@ export default function CreateAccount() {
                 </div>
               </section>
 
-              <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+              <section className="p-5 space-y-4 border rounded-xl border-border bg-card">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Building2 size={18} className="text-primary" />
@@ -253,7 +253,7 @@ export default function CreateAccount() {
                 </div>
               </section>
 
-              <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+              <section className="p-5 space-y-4 border rounded-xl border-border bg-card">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={18} className="text-primary" />
@@ -300,12 +300,12 @@ export default function CreateAccount() {
         </div>
       </form>
 
-      <div className="flex justify-between items-center gap-8">
+      <div className="flex items-center justify-between gap-8">
         {step !== 1 && (
           <button
             type="button"
             onClick={() => setStep((prev) => Math.max(prev - 1, 1))}
-            className="rounded-md border border-border bg-primary/5 px-5 py-2 text-sm font-medium text-primary transition-all duration-200 ease-in-out hover:border-primary hover:bg-primary hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
+            className="px-5 py-2 text-sm font-medium transition-all duration-200 ease-in-out border rounded-md cursor-pointer border-border bg-primary/5 text-primary hover:border-primary hover:bg-primary hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Prev
           </button>

@@ -57,7 +57,7 @@ export default function SelectInput({
           disabled={disabled}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="flex h-10 w-full items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex items-center justify-between w-full h-10 px-3 text-sm transition-colors border rounded-md outline-none border-border bg-background text-foreground focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className={value ? "" : "text-muted"}>
             {value || placeholder}
@@ -70,7 +70,7 @@ export default function SelectInput({
         </button>
 
         {open && (
-          <div className="absolute left-0 top-full z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-border bg-card p-1 shadow-lg">
+          <div className="absolute left-0 z-50 w-full p-1 mt-1 overflow-y-auto border rounded-md shadow-lg top-full max-h-60 border-border bg-card">
             {options.map((option) => (
               <button
                 key={option}
