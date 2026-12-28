@@ -2,52 +2,46 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { Sun, MonitorCog, Moon } from "lucide-react";
+
+const OPTIONS = [
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "system", label: "System", Icon: MonitorCog },
+  { value: "dark", label: "Dark", Icon: Moon },
+] as const;
 
 export function ThemeToggleCompact() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
-  if (!mounted)
-    return (
-      <div className="border rounded-full h-9 w-9 border-border bg-surface" />
-    );
-
-  const isDark = resolvedTheme === "dark";
 
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex items-center justify-center transition-colors border rounded-full cursor-pointer h-9 w-9 border-primary bg-surface text-foreground hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    <div
+      role="group"
+      aria-label="Theme"
+      className="inline-flex items-center gap-1 p-1 border rounded-md border-border bg-primary/5"
     >
-      {isDark ? (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-4 h-4"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-        </svg>
-      ) : (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-4 h-4"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      )}
-    </button>
+      {OPTIONS.map(({ value, label, Icon }) => {
+        const isActive = mounted && theme === value;
+
+        return (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setTheme(value)}
+            aria-pressed={isActive}
+            className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              isActive
+                ? "bg-card"
+                : "text-muted hover:bg-background hover:text-foreground"
+            }`}
+          >
+            <Icon size={15} aria-hidden="true" />
+            <span>{label}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
