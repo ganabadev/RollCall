@@ -21,8 +21,8 @@ export default function AuthPage() {
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode") || "signin";
   return (
-    <main className="grid min-h-screen grid-cols-1 md:grid-cols-2">
-      <section className="relative flex flex-col p-8 overflow-hidden text-white isolate gap-14 bg-linear-to-br from-primary-dark/95 via-primary to-primary/30 md:p-12">
+    <main className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
+      <section className="relative flex-col hidden p-8 overflow-hidden text-white lg:flex isolate gap-14 bg-linear-to-br from-primary-dark/95 via-primary to-primary/30 md:p-12">
         <div className="absolute inset-0 -z-10 bg-black/10" />
 
         <div className="flex items-center gap-2">
@@ -53,7 +53,7 @@ export default function AuthPage() {
           </p>
         </div>
 
-        <div className="w-full max-w-100 rotate-[-4deg] rounded-3xl border border-border bg-card p-8 shadow-xl">
+        <div className="w-full max-w-100 rotate-[-4deg] rounded-3xl border border-border bg-white p-8 shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-1 rounded-md bg-primary/10">
@@ -139,11 +139,41 @@ export default function AuthPage() {
         <div className="absolute rounded-full top-6 right-6 bg-primary/20 w-50 h-50" />
       </section>
 
-      <section className="flex items-center justify-center p-8 min-h-125 bg-background">
-        {mode === "signin" && <Signin />}
-        {mode === "create-account" && <CreateAccount />}
-        {mode === "forgot-password" && <ForgotPassword />}
-        {mode === "new-password" && <NewPassword />}
+      <section className="relative flex items-center justify-center min-h-screen p-8 overflow-hidden bg-background isolate">
+        <div className="absolute inset-0 -z-10 bg-linear-to-br from-primary/5 via-background to-primary/10" />
+
+        <header className="absolute z-20 top-6 right-8">
+          <ThemeToggleCompact />
+        </header>
+
+        <div
+          className="absolute inset-0 -z-10 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--color-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-primary) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+
+        <div className="absolute rounded-full -top-24 -right-24 w-80 h-80 bg-primary/10 blur-3xl" />
+        <div className="absolute rounded-full -bottom-24 -left-24 w-80 h-80 bg-primary/10 blur-3xl" />
+
+        <div className="absolute top-[15%] left-[10%] w-3 h-3 rounded-full bg-primary/30" />
+        <div className="absolute top-[25%] right-[12%] w-2 h-2 rounded-full bg-primary/40" />
+        <div className="absolute bottom-[20%] right-[15%] w-4 h-4 rounded-full border-2 border-primary/20" />
+
+        <div className="relative z-10 w-full max-w-lg">
+          {mode === "signin" && <Signin />}
+          {mode === "create-account" && <CreateAccount />}
+          {mode === "forgot-password" && <ForgotPassword />}
+          {mode === "new-password" && <NewPassword />}
+        </div>
+
+        <div className="absolute left-0 right-0 flex items-center justify-center gap-2 text-xs bottom-6 text-muted/60">
+          <span className="w-8 h-px bg-border" />
+          <span>SECURE ACCESS · ROLLCALL</span>
+          <span className="w-8 h-px bg-border" />
+        </div>
       </section>
     </main>
   );

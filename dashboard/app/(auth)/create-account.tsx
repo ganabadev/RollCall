@@ -57,8 +57,12 @@ export default function CreateAccount() {
       <CreateAccountStep currentStep={step} />
 
       <div className="space-y-2">
-        <h1 className="text-5xl font-bold">Let’s start with you.</h1>
-        <p className="text-muted">Create your demo administrator account.</p>
+        <h1 className="text-3xl font-bold md:text-5xl">
+          Let’s start with you.
+        </h1>
+        <p className="text-xs md:text-sm text-muted">
+          Create your demo administrator account.
+        </p>
       </div>
 
       <form className="space-y-8">
@@ -171,9 +175,8 @@ export default function CreateAccount() {
           )}
 
           {step === 4 && (
-            <div className="space-y-5">
-              {/* Personal Information */}
-              <section className="p-5 space-y-4 border rounded-xl border-border bg-card">
+            <div className="space-y-4">
+              <section className="p-4 space-y-4 border rounded-xl border-border bg-card">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <UserRound size={18} className="text-primary" />
@@ -317,7 +320,7 @@ export default function CreateAccount() {
         />
       </div>
 
-      <p className="text-center text-muted">
+      <p className="text-xs text-center text-muted md:text-sm">
         Already have a workspace?{" "}
         <Link href="/" className="font-bold text-primary">
           Sign in

@@ -12,11 +12,10 @@ export default function ForgotPassword() {
         <Mail className="text-primary" />
       </div>
 
-      <div className="space-y-2">
-        <h1 className="text-5xl font-black">Forgot your password?</h1>
-        <p className="text-muted">
-          It happens. Enter your email address to request a password reset{" "}
-          <br /> link.
+      <div className="space-y-4">
+        <h1 className="text-3xl font-black md:text-5xl">Forgot password?</h1>
+        <p className="text-xs md:text-sm text-muted">
+          It happens. Enter your email address to request a password reset link.
         </p>
       </div>
 
@@ -29,7 +28,7 @@ export default function ForgotPassword() {
 
       <Button label="Send reset link" />
 
-      <div className="flex items-center justify-center gap-4 cursor-pointer text-muted hover:text-primary">
+      <div className="flex items-center justify-center gap-4 text-xs cursor-pointer text-muted hover:text-primary md:text-sm">
         <MoveLeft size={15} />
         <Link href="/" className="font-bold text-primary">
           Back to sign in
@@ -40,7 +39,7 @@ export default function ForgotPassword() {
         <ShieldCheck size={15} className="text-primary" />
         <p className="text-primary">
           Page preview only. No email is sent and no password is saved. Please{" "}
-          <br />
+          <br className="hidden md:block" />
           use made-up details.
         </p>
       </div>

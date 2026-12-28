@@ -12,9 +12,9 @@ export default function NewPassword() {
         <KeyRound className="text-primary" />
       </div>
 
-      <div className="space-y-2">
-        <h1 className="text-5xl font-black">Set a new password.</h1>
-        <p className="text-muted">
+      <div className="space-y-4">
+        <h1 className="text-3xl font-black md:text-5xl">Set new password.</h1>
+        <p className="text-xs md:text-sm text-muted">
           Choose a new password and enter it again to confirm.
         </p>
       </div>
@@ -35,7 +35,7 @@ export default function NewPassword() {
 
       <Button label="Reset Password" />
 
-      <div className="flex items-center justify-center gap-4 cursor-pointer text-muted hover:text-primary">
+      <div className="flex items-center justify-center gap-4 text-xs cursor-pointer text-muted hover:text-primary md:text-sm">
         <MoveLeft size={15} />
         <Link href="/" className="font-bold text-primary">
           Back to sign in
@@ -46,7 +46,7 @@ export default function NewPassword() {
         <ShieldCheck size={15} className="text-primary" />
         <p className="text-primary">
           Page preview only. No email is sent and no password is saved. Please{" "}
-          <br />
+          <br className="hidden md:block" />
           use made-up details.
         </p>
       </div>

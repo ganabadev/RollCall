@@ -24,26 +24,46 @@
   --danger: #dc2626;
 }
 
+/* .dark {
+  --primary: #404040;
+  --primary-light: #525252;
+  --primary-dark: #262626;
+  --accent: #737373;
+
+  --background: #000000;
+  --foreground: #f5f5f5;
+
+  --card: #0a0a0a;
+  --border: #262626;
+  --muted: #a1a1aa;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+} */
+
 .dark {
+  color-scheme: dark; /* darkens native inputs, selects and scrollbars */
+
   /* Brand colors */
-  --primary: #3b82f6;
-  --primary-light: #60a5fa;
-  --primary-dark: #2563eb;
-  --accent: #3b82f6;
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --accent: #60a5fa;
 
-  /* 60% - Main background */
-  --background: #0b1220;
-  --foreground: #e8eef8;
+  /* Main background */
+  --background: #0b0f19;
+  --foreground: #e6eaf2;
 
-  /* 30% - Secondary surfaces */
-  --card: #151f32;
-  --border: #26344b;
+  /* Secondary surfaces */
+  --card: #131a2a;
+  --border: #263046;
   --muted: #94a3b8;
 
   /* Status colors */
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
 }
 
 @theme inline {

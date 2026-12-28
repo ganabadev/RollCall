@@ -45,7 +45,7 @@ export default function CreateAccountStep({
               </div>
 
               <span
-                className={`text-xs font-medium text-center sm:whitespace-nowrap ${
+                className={`hidden md:block text-xs font-medium text-center sm:whitespace-nowrap ${
                   reached ? "text-primary" : "text-muted"
                 }`}
               >
