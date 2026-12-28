@@ -7,55 +7,65 @@ import { Mail, LockKeyhole, ShieldCheck } from "lucide-react";
 
 export default function Signin() {
   return (
-    <form className="space-y-8">
-      <Input
-        icon={<Mail size={15} />}
-        type="text"
-        label="Email Address"
-        placeholder="your@email.com"
-      />
-      <Input
-        icon={<LockKeyhole size={15} />}
-        type="password"
-        label="Password"
-        placeholder="your password"
-      />
-
-      <div className="flex items-center justify-between">
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="checkbox"
-            className="w-4 h-4 cursor-pointer accent-primary"
-          />
-          <span className="text-sm text-muted">Keep me signed in</span>
-        </label>
-
-        <Link
-          href="/?mode=forgot-password"
-          className="text-sm transition-colors text-muted hover:text-primary"
-        >
-          Forgot Password?
-        </Link>
-      </div>
-
-      <Button label="Signin" />
-
-      <p className="text-xs text-center text-muted">
-        New to RollCall?{" "}
-        <Link href="/?mode=create-account">
-          <span className="font-bold cursor-pointer text-primary">
-            Create account
-          </span>
-        </Link>
-      </p>
-
-      <div className="flex items-start gap-2 p-4 text-xs bg-primary-light/10 rounded-2xl">
-        <ShieldCheck size={15} className="text-primary" />
-        <p className="text-primary">
-          This is a visual demo. Please use a made-up email and password; <br />
-          nothing is authenticated or stored.
+    <div className="space-y-8">
+      <div className="space-y-4">
+        <h1 className="text-5xl font-black">Welcome back.</h1>
+        <p className="text-muted">
+          A little less admin. A little more possibility.
         </p>
       </div>
-    </form>
+
+      <form className="space-y-8">
+        <Input
+          icon={<Mail size={15} />}
+          type="text"
+          label="Email Address"
+          placeholder="your@email.com"
+        />
+        <Input
+          icon={<LockKeyhole size={15} />}
+          type="password"
+          label="Password"
+          placeholder="your password"
+        />
+
+        <div className="flex items-center justify-between">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              className="w-4 h-4 cursor-pointer accent-primary"
+            />
+            <span className="text-sm text-muted">Keep me signed in</span>
+          </label>
+
+          <Link
+            href="/?mode=forgot-password"
+            className="text-sm transition-colors text-muted hover:text-primary"
+          >
+            Forgot Password?
+          </Link>
+        </div>
+
+        <Button label="Signin" />
+
+        <p className="text-center text-muted">
+          New to RollCall?{" "}
+          <Link href="/?mode=create-account">
+            <span className="font-bold cursor-pointer text-primary">
+              Create account
+            </span>
+          </Link>
+        </p>
+
+        <div className="flex items-start gap-2 p-4 text-xs bg-primary-light/10 rounded-2xl">
+          <ShieldCheck size={15} className="text-primary" />
+          <p className="text-primary">
+            This is a visual demo. Please use a made-up email and password;{" "}
+            <br />
+            nothing is authenticated or stored.
+          </p>
+        </div>
+      </form>
+    </div>
   );
 }

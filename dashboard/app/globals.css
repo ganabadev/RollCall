@@ -136,3 +136,8 @@ body {
   width: 0;
   height: 0;
 }
+
+select option {
+  padding: 10px 12px;
+  line-height: 2;
+}

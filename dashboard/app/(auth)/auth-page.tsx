@@ -139,29 +139,9 @@ export default function AuthPage() {
       </section>
 
       <section className="flex items-center justify-center p-8 min-h-125 bg-background">
-        <div className="space-y-8">
-          <div className="w-10 p-1 rounded-md bg-primary">
-            <Image
-              src="https://res.cloudinary.com/ganaba/image/upload/v1798387673/logo_jn1qy8.png"
-              alt="RollCall logo"
-              width={28}
-              height={28}
-              priority
-              className="object-contain"
-            />
-          </div>
-
-          <div className="space-y-4">
-            <h1 className="text-5xl font-black">Welcome back.</h1>
-            <p className="text-muted">
-              A little less admin. A little more possibility.
-            </p>
-          </div>
-
-          {mode === "signin" && <Signin />}
-          {mode === "create-account" && <CreateAccount />}
-          {mode === "forgot-password" && <ForgotPassword />}
-        </div>
+        {mode === "signin" && <Signin />}
+        {mode === "create-account" && <CreateAccount />}
+        {mode === "forgot-password" && <ForgotPassword />}
       </section>
     </main>
   );

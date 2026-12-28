@@ -1,6 +1,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { type ReactNode } from "react";
 import FormError from "./form-error";
+import { access } from "fs";
 
 type InputProps = {
   label?: string;
@@ -18,6 +19,7 @@ type InputProps = {
   icon?: ReactNode;
   didEdit?: boolean;
   validationErrors?: string;
+  accept?: string;
 };
 
 export default function Input({
@@ -34,6 +36,7 @@ export default function Input({
   showPassword,
   onTogglePassword,
   icon,
+  accept,
 }: InputProps) {
   const isPasswordField =
     type === "password" || name?.toLowerCase()?.includes("password");
@@ -59,6 +62,7 @@ export default function Input({
           onClick={onClick}
           placeholder={placeholder}
           onChange={onChange}
+          accept={accept}
         />
 
         <div className="absolute -translate-y-1/2 left-3 top-1/2 text-muted">
