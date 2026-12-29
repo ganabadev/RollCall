@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 
 const createAccount = async (req: Request, res: Response) => {
   try {
+    console.log("came here ----");
     const {
       fullName,
       email,
@@ -12,6 +13,7 @@ const createAccount = async (req: Request, res: Response) => {
       institutionName,
       institutionType,
       country,
+      institutionLogo,
       password,
       confirmPassword,
       recoveryEmail,
@@ -32,6 +34,7 @@ const createAccount = async (req: Request, res: Response) => {
       name: institutionName,
       type: institutionType,
       country,
+      institutionLogo,
     };
   } catch (error) {
     console.log("error");

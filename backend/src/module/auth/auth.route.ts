@@ -1,16 +1,21 @@
 import { Router } from "express";
 
 import {
+  createAccountLimiter,
+  signinLimiter,
   forgotPasswordLimiter,
   refreshTokenLimiter,
-  signinLimiter,
 } from "../../middleware/rate-limit.ts";
 
 import authController from "./auth.controller.js";
 
 const router = Router();
 
-router.post("/createAccount", authController.createAccount);
+router.post(
+  "/createAccount",
+  createAccountLimiter,
+  authController.createAccount,
+);
 
 router.post("/login", signinLimiter, authController.login);
 

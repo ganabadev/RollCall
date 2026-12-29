@@ -25,7 +25,7 @@ export const globalLimiter = createRateLimiter({
   limit: 300,
 });
 
-export const registrationLimiter = createRateLimiter({
+export const createAccountLimiter = createRateLimiter({
   windowMs: 60 * 60 * 1000,
   limit: 5,
 });
