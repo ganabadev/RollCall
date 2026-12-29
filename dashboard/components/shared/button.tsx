@@ -7,6 +7,7 @@ interface ButtonProps {
   onClick?: () => void;
   isLoading?: boolean;
   icon?: ReactNode;
+  disabled?: boolean;
 }
 
 export default function Button({
@@ -14,11 +15,12 @@ export default function Button({
   icon,
   onClick,
   isLoading = false,
+  disabled,
 }: ButtonProps) {
   return (
     <button
       onClick={onClick}
-      disabled={isLoading}
+      disabled={disabled}
       className="w-full p-2 text-white transition-colors rounded-md cursor-pointer bg-primary hover:bg-primary-dark disabled:opacity-60 disabled:cursor-not-allowed"
     >
       {isLoading ? (

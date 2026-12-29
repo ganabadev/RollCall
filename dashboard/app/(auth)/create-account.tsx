@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { useMutation } from "@tanstack/react-query";
 import { createAccountUri } from "@/util/http";
+import { getRetryAfter, getErrorMessage, formatWait } from "@/util/app";
 
 import CreateAccountStep from "@/components/auth/create-account-step";
 import InstitutionLogoUpload from "@/components/auth/institution-logo-upload";
+import { Countdown } from "@/util/count-down";
 
 import Input from "@/components/shared/input";
 import SelectInput from "@/components/shared/select-input";
@@ -34,13 +36,25 @@ const institutions = [
 const countries = ["Ghana", "Nigeria", "United States", "United Kingdom"];
 
 export default function CreateAccount() {
-  // const router = useRouter();
+  const router = useRouter();
   const [step, setStep] = useState(1);
 
   const [showPassword, setShowPassword] = useState(false);
   const [serverErrors, setServerErrors] = useState<
     Partial<Record<keyof createAccountTypes, string>>
   >({});
+
+  const [retryAfter, setRetryAfter] = useState(0);
+
+  useEffect(() => {
+    if (retryAfter <= 0) return;
+
+    const timer = setInterval(() => {
+      setRetryAfter((prev) => Math.max(prev - 1, 0));
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [retryAfter]);
 
   const [createAccount, setCreateAccount] = useState<createAccountTypes>({
     fullName: "",
@@ -102,27 +116,24 @@ export default function CreateAccount() {
         recoveryPhone: false,
       });
 
-      // router.replace("/dashboard");
+      router.replace("/dashboard");
     },
 
-    onError: (error: any) => {
-      const message = error?.response?.data?.message || "Something went wrong";
-      toast.error(message);
-      setServerErrors(error?.response?.data?.errors || {});
+    onError: (error: unknown) => {
+      const waitTime = getRetryAfter(error);
+
+      if (waitTime !== null) {
+        setRetryAfter(waitTime);
+        toast.error(
+          `Too many registration attempts. Please try again in ${formatWait(waitTime)}.`,
+        );
+        return;
+      }
+
+      toast.error(getErrorMessage(error));
+
+      setServerErrors((error as any)?.response?.data?.errors || {});
     },
-
-    // onError: (error: unknown) => {
-    //   const retryAfter = getRetryAfter(error);
-
-    //   if (retryAfter) {
-    //     start(retryAfter);
-    //     toast.error(getErrorMessage(error));
-    //     return;
-    //   }
-
-    //   toast.error(getErrorMessage(error, "Something went wrong"));
-    //   setServerErrors((error as any)?.response?.data?.errors || {});
-    // },
   });
 
   const validationErrors = validateCreateAccountData(createAccount, step);
@@ -178,6 +189,11 @@ export default function CreateAccount() {
 
     if (step < 4) {
       setStep((prev) => prev + 1);
+      return;
+    }
+
+    if (retryAfter > 0) {
+      toast.error(`Please wait ${formatWait(retryAfter)} before trying again.`);
       return;
     }
 
@@ -495,10 +511,32 @@ export default function CreateAccount() {
           </button>
         )}
 
-        <Button isLoading={isPending} onClick={handleSubmit}>
-          {`${step === 4 ? "Create Account" : "Continue"}`}
+        <Button
+          isLoading={isPending}
+          onClick={handleSubmit}
+          disabled={isPending || retryAfter > 0}
+        >
+          {retryAfter > 0
+            ? `Try again in ${formatWait(retryAfter)}`
+            : step === 4
+              ? "Create Account"
+              : "Continue"}
         </Button>
       </div>
+
+      <p className="text-xs">
+        {retryAfter > 0 && (
+          <div className="space-y-2 text-center">
+            <p className="text-sm text-muted">
+              You can try creating your account again in
+            </p>
+
+            <p className="mt-1 text-sm font-bold tabular-nums">
+              {Countdown(retryAfter)}
+            </p>
+          </div>
+        )}
+      </p>
 
       <p className="text-xs text-center text-muted md:text-sm">
         Already have a workspace?{" "}

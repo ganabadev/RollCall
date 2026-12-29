@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 import { Check, ShieldKeyhole } from "lucide-react";
 
-import { ThemeToggleCompact } from "@/components/shared/toggle-theme";
+// import { ThemeToggleCompact } from "@/components/shared/toggle-theme";
 import Signin from "./signin";
 import CreateAccount from "./create-account";
 import ForgotPassword from "./forgot-password";
@@ -142,9 +142,9 @@ export default function AuthPage() {
       <section className="relative flex items-center justify-center min-h-screen p-8 overflow-hidden bg-background isolate">
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-primary/5 via-background to-primary/10" />
 
-        <header className="absolute z-20 top-6 right-8">
+        {/* <header className="absolute z-20 top-6 right-8">
           <ThemeToggleCompact />
-        </header>
+        </header> */}
 
         <div
           className="absolute inset-0 -z-10 opacity-[0.035]"
