@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import FormError from "./form-error";
+
 import { ChevronDown, Check } from "lucide-react";
 
 type SelectInputProps = {
@@ -13,6 +15,7 @@ type SelectInputProps = {
   onChange: (value: string) => void;
   disabled?: boolean;
   required?: boolean;
+  hasError?: string;
 };
 
 export default function SelectInput({
@@ -25,6 +28,7 @@ export default function SelectInput({
   onChange,
   disabled = false,
   required = false,
+  hasError,
 }: SelectInputProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -57,7 +61,11 @@ export default function SelectInput({
           disabled={disabled}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="flex items-center justify-between w-full h-10 px-3 text-sm transition-colors border rounded-md outline-none border-border bg-background text-foreground focus:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className={`flex items-center justify-between w-full h-10 px-3 text-sm transition-colors border rounded-md outline-none bg-background text-foreground ${
+            hasError
+              ? "border-danger focus:border-danger"
+              : "border-border focus:border-primary"
+          } disabled:cursor-not-allowed disabled:opacity-50`}
         >
           <span className={value ? "" : "text-muted"}>
             {value || placeholder}
@@ -92,6 +100,8 @@ export default function SelectInput({
           </div>
         )}
       </div>
+
+      {hasError && <FormError message={hasError} />}
     </div>
   );
 }

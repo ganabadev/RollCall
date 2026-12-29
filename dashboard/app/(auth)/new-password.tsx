@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import Input from "@/components/input";
-import Button from "@/components/button";
+import Input from "@/components/shared/input";
+import Button from "@/components/shared/button";
 
 import { LockKeyhole, MoveLeft, ShieldCheck, KeyRound } from "lucide-react";
 
@@ -33,7 +33,7 @@ export default function NewPassword() {
         placeholder="Confirm new password"
       />
 
-      <Button label="Reset Password" />
+      <Button>Reset Password</Button>
 
       <div className="flex items-center justify-center gap-4 text-xs cursor-pointer text-muted hover:text-primary md:text-sm">
         <MoveLeft size={15} />

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import Input from "@/components/input";
-import Button from "@/components/button";
+import Input from "@/components/shared/input";
+import Button from "@/components/shared/button";
 
 import { Mail, MoveLeft, ShieldCheck } from "lucide-react";
 
@@ -26,7 +26,7 @@ export default function ForgotPassword() {
         placeholder="your@gmail.com"
       />
 
-      <Button label="Send reset link" />
+      <Button>Send reset link</Button>
 
       <div className="flex items-center justify-center gap-4 text-xs cursor-pointer text-muted hover:text-primary md:text-sm">
         <MoveLeft size={15} />

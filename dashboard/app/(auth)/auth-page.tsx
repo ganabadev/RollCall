@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 import { Check, ShieldKeyhole } from "lucide-react";
 
-import { ThemeToggleCompact } from "@/components/toggle-theme";
+import { ThemeToggleCompact } from "@/components/shared/toggle-theme";
 import Signin from "./signin";
 import CreateAccount from "./create-account";
 import ForgotPassword from "./forgot-password";

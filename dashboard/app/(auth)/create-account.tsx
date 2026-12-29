@@ -1,12 +1,20 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "react-toastify";
 import Link from "next/link";
+import { useMutation } from "@tanstack/react-query";
+import { createAccountUri } from "@/util/http";
 
-import CreateAccountStep from "@/components/create-account-step";
-import Input from "@/components/input";
-import SelectInput from "@/components/select-input";
-import Button from "@/components/button";
+import CreateAccountStep from "@/components/auth/create-account-step";
+import InstitutionLogoUpload from "@/components/auth/institution-logo-upload";
+
+import Input from "@/components/shared/input";
+import SelectInput from "@/components/shared/select-input";
+import Button from "@/components/shared/button";
+import { createAccountTypes } from "@/types/auth-types";
+import { validateCreateAccountData } from "@/validation/auth-validation";
 
 import { Mail, UserRound, Pencil, Building2, ShieldCheck } from "lucide-react";
 
@@ -26,30 +34,154 @@ const institutions = [
 const countries = ["Ghana", "Nigeria", "United States", "United Kingdom"];
 
 export default function CreateAccount() {
+  // const router = useRouter();
   const [step, setStep] = useState(1);
-  const [institutionType, setInstitutionType] = useState("");
-  const [country, setCountry] = useState("");
 
-  const [createAccount, setCreateAccount] = useState({
+  const [showPassword, setShowPassword] = useState(false);
+  const [serverErrors, setServerErrors] = useState<
+    Partial<Record<keyof createAccountTypes, string>>
+  >({});
+
+  const [createAccount, setCreateAccount] = useState<createAccountTypes>({
     fullName: "",
     email: "",
     phone: "",
     institutionName: "",
     institutionType: "",
     country: "",
+    institutionLogo: "",
     password: "",
     confirmPassword: "",
     recoveryEmail: "",
     recoveryPhone: "",
   });
 
-  const handleContinue = () => {
+  const [didEdit, setDidEdit] = useState({
+    fullName: false,
+    email: false,
+    phone: false,
+    institutionName: false,
+    institutionType: false,
+    country: false,
+    institutionLogo: false,
+    password: false,
+    confirmPassword: false,
+    recoveryEmail: false,
+    recoveryPhone: false,
+  });
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: createAccountUri,
+
+    onSuccess: (data) => {
+      setCreateAccount({
+        fullName: "",
+        email: "",
+        phone: "",
+        institutionName: "",
+        institutionType: "",
+        country: "",
+        institutionLogo: "",
+        password: "",
+        confirmPassword: "",
+        recoveryEmail: "",
+        recoveryPhone: "",
+      });
+
+      setDidEdit({
+        fullName: false,
+        email: false,
+        phone: false,
+        institutionName: false,
+        institutionType: false,
+        country: false,
+        institutionLogo: false,
+        password: false,
+        confirmPassword: false,
+        recoveryEmail: false,
+        recoveryPhone: false,
+      });
+
+      // router.replace("/dashboard");
+    },
+
+    onError: (error: any) => {
+      const message = error?.response?.data?.message || "Something went wrong";
+      toast.error(message);
+      setServerErrors(error?.response?.data?.errors || {});
+    },
+
+    // onError: (error: unknown) => {
+    //   const retryAfter = getRetryAfter(error);
+
+    //   if (retryAfter) {
+    //     start(retryAfter);
+    //     toast.error(getErrorMessage(error));
+    //     return;
+    //   }
+
+    //   toast.error(getErrorMessage(error, "Something went wrong"));
+    //   setServerErrors((error as any)?.response?.data?.errors || {});
+    // },
+  });
+
+  const validationErrors = validateCreateAccountData(createAccount, step);
+
+  const getFieldError = (field: keyof createAccountTypes) => {
+    if (didEdit[field]) {
+      return validationErrors[field];
+    }
+
+    return serverErrors[field];
+  };
+
+  const inputBlurHandler = (identifier: keyof createAccountTypes) => {
+    setDidEdit((prev) => ({
+      ...prev,
+      [identifier]: true,
+    }));
+  };
+
+  const inputChangeHandler = (
+    inputIdentifier: keyof createAccountTypes,
+    value: string,
+  ) => {
+    setCreateAccount((prev) => ({
+      ...prev,
+      [inputIdentifier]: value,
+    }));
+
+    setDidEdit((prev) => ({
+      ...prev,
+      [inputIdentifier]: false,
+    }));
+
+    setServerErrors((prev) => ({
+      ...prev,
+      [inputIdentifier]: "",
+    }));
+  };
+
+  const handleSubmit = () => {
+    const validationErrors = validateCreateAccountData(createAccount, step);
+
+    setDidEdit((prev) => ({
+      ...prev,
+      ...Object.fromEntries(
+        Object.keys(validationErrors).map((field) => [field, true]),
+      ),
+    }));
+
+    if (Object.values(validationErrors).some((error) => error !== "")) {
+      return;
+    }
+
     if (step < 4) {
       setStep((prev) => prev + 1);
-    } else {
-      // Handle account creation here
-      console.log("Create account:", createAccount);
+      return;
     }
+
+    mutate(createAccount);
   };
 
   return (
@@ -74,6 +206,13 @@ export default function CreateAccount() {
                 type="text"
                 label="Your full name"
                 placeholder="Your full name"
+                name="fullName"
+                value={createAccount.fullName}
+                onChange={(event) =>
+                  inputChangeHandler("fullName", event?.target.value)
+                }
+                onBlur={() => inputBlurHandler("fullName")}
+                hasError={getFieldError("fullName")}
               />
 
               <Input
@@ -81,6 +220,13 @@ export default function CreateAccount() {
                 type="email"
                 label="Email"
                 placeholder="you@email.com"
+                name="email"
+                value={createAccount.email}
+                onChange={(event) =>
+                  inputChangeHandler("email", event?.target.value)
+                }
+                onBlur={() => inputBlurHandler("email")}
+                hasError={getFieldError("email")}
               />
 
               <Input
@@ -88,6 +234,13 @@ export default function CreateAccount() {
                 type="tel"
                 label="Phone Number"
                 placeholder="0596498006"
+                name="phone"
+                value={createAccount.phone}
+                onChange={(event) =>
+                  inputChangeHandler("phone", event?.target.value)
+                }
+                onBlur={() => inputBlurHandler("phone")}
+                hasError={getFieldError("phone")}
               />
             </>
           )}
@@ -99,45 +252,45 @@ export default function CreateAccount() {
                 type="text"
                 label="Institution name"
                 placeholder="Your institution name"
+                name="institutionName"
+                value={createAccount.institutionName}
+                onChange={(event) =>
+                  inputChangeHandler("institutionName", event?.target.value)
+                }
+                onBlur={() => inputBlurHandler("institutionName")}
+                hasError={getFieldError("institutionName")}
               />
 
               <div className="flex flex-col w-full gap-4 sm:flex-row">
                 <SelectInput
                   width="w-full"
                   name="institutionType"
-                  value={institutionType}
-                  onChange={setInstitutionType}
+                  value={createAccount.institutionType}
+                  onChange={(value) =>
+                    inputChangeHandler("institutionType", value)
+                  }
                   options={institutions}
                   label="Institution type"
                   placeholder="Select type"
+                  hasError={getFieldError("institutionType")}
                 />
 
                 <SelectInput
                   width="w-full"
                   name="country"
-                  value={country}
-                  onChange={setCountry}
+                  value={createAccount.country}
+                  onChange={(value) => inputChangeHandler("country", value)}
                   options={countries}
                   label="Country"
                   placeholder="Select country"
+                  hasError={getFieldError("country")}
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">
-                  Institution logo{" "}
-                  <span className="text-muted">(optional)</span>
-                </label>
-
-                <Input
-                  type="file"
-                  accept="image/png, image/jpeg, image/svg+xml, image/webp"
-                />
-
-                <p className="text-xs text-muted">
-                  Upload your institution logo (PNG, JPG, SVG or WebP).
-                </p>
-              </div>
+              <InstitutionLogoUpload
+                value={createAccount.institutionLogo}
+                onChange={(url) => inputChangeHandler("institutionLogo", url)}
+              />
             </>
           )}
 
@@ -148,6 +301,13 @@ export default function CreateAccount() {
                 type="password"
                 label="Password"
                 placeholder="Your full name"
+                name="password"
+                value={createAccount.password}
+                onChange={(event) =>
+                  inputChangeHandler("password", event?.target.value)
+                }
+                onBlur={() => inputBlurHandler("password")}
+                hasError={getFieldError("password")}
               />
 
               <Input
@@ -155,6 +315,13 @@ export default function CreateAccount() {
                 type="password"
                 label="Confirm Password"
                 placeholder="Enter your password"
+                name="confirmPassword"
+                value={createAccount.confirmPassword}
+                onChange={(event) =>
+                  inputChangeHandler("confirmPassword", event?.target.value)
+                }
+                onBlur={() => inputBlurHandler("confirmPassword")}
+                hasError={getFieldError("confirmPassword")}
               />
 
               <div className="flex flex-col w-full gap-4 sm:flex-row">
@@ -163,12 +330,26 @@ export default function CreateAccount() {
                   type="email"
                   label="Recovery email (optional)"
                   placeholder="you@email.com"
+                  name="recoveryEmail"
+                  value={createAccount.recoveryEmail}
+                  onChange={(event) =>
+                    inputChangeHandler("recoveryEmail", event?.target.value)
+                  }
+                  onBlur={() => inputBlurHandler("recoveryEmail")}
+                  hasError={getFieldError("recoveryEmail")}
                 />
                 <Input
                   icon={<Mail size={15} />}
                   type="tel"
                   label="Recovery number (optional)"
                   placeholder="0596498006"
+                  name="recoveryPhone"
+                  value={createAccount.recoveryPhone}
+                  onChange={(event) =>
+                    inputChangeHandler("recoveryPhone", event?.target.value)
+                  }
+                  onBlur={() => inputBlurHandler("recoveryPhone")}
+                  hasError={getFieldError("recoveryPhone")}
                 />
               </div>
             </>
@@ -314,10 +495,9 @@ export default function CreateAccount() {
           </button>
         )}
 
-        <Button
-          onClick={handleContinue}
-          label={` ${step === 4 ? "Create Account" : "Continue"}`}
-        />
+        <Button isLoading={isPending} onClick={handleSubmit}>
+          {`${step === 4 ? "Create Account" : "Continue"}`}
+        </Button>
       </div>
 
       <p className="text-xs text-center text-muted md:text-sm">

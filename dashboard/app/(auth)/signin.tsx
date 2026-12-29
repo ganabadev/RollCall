@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import Input from "@/components/input";
-import Button from "@/components/button";
+import Input from "@/components/shared/input";
+import Button from "@/components/shared/button";
 
 import { Mail, LockKeyhole, ShieldCheck } from "lucide-react";
 
@@ -46,7 +46,7 @@ export default function Signin() {
           </Link>
         </div>
 
-        <Button label="Signin" />
+        <Button>Signin</Button>
 
         <p className="text-xs text-center text-muted md:text-sm">
           New to RollCall?{" "}

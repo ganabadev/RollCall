@@ -1,4 +1,4 @@
-import FormError from "./form-error";
+import FormError from "./shared/form-error";
 
 type textAreaTypes = {
   label: string;

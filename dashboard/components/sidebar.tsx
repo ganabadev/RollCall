@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-import Button from "./button";
+import Button from "./shared/button";
 import ListItem from "./list-items";
 
 import {

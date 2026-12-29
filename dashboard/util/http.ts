@@ -1,0 +1,53 @@
+import axios from "axios";
+import { api } from "./app";
+
+import { createAccountTypes } from "@/types/auth-types";
+
+export const createAccountUri = async (credentials: createAccountTypes) => {
+  const response = await api.post("/auth/createAccount", credentials);
+  return response.data;
+};
+
+// export const signIn = async (
+//   credentials: signInType,
+// ): Promise<SignInResponse> => {
+//   const response = await api.post<SignInResponse>("/auth/signin", credentials);
+//   return response.data;
+// };
+
+// export const signOut = async () => {
+//   const response = await api.get("/auth/signout");
+//   return response.data.data;
+// };
+
+// export const forgotPassword = async (credentials: forgotPasswordType) => {
+//   const response = await api.post("/auth/forgotPassword", credentials);
+//   return response.data;
+// };
+
+// export const newPasswordUri = async (credentials: resetPasswordRequestType) => {
+//   const response = await api.post("/auth/newPassword", credentials);
+//   return response.data;
+// };
+
+// export const getAllUser = async (): Promise<userReturnType[]> => {
+//   const response = await api.get("/admin/getAllUsers");
+//   return response.data.data;
+// };
+
+// export const deleteUser = async (id: string) => {
+//   const response = await api.delete(`/admin/deleteUser/${id}`);
+//   return response.data;
+// };
+
+// export const getCurrentUser = async (): Promise<AuthUser | null> => {
+//   try {
+//     const response = await api.get<SignInResponse>("/auth/getCurrentUser");
+//     return response.data.data;
+//   } catch (error) {
+//     if (axios.isAxiosError(error) && error.response?.status === 401) {
+//       return null;
+//     }
+//     throw error;
+//   }
+// };

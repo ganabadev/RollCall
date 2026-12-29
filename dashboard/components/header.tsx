@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ThemeToggleCompact } from "./toggle-theme";
+import { ThemeToggleCompact } from "./shared/toggle-theme";
 
 import { Settings, Bell, GraduationCap } from "lucide-react";
 

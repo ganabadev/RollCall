@@ -20,6 +20,7 @@ type InputProps = {
   didEdit?: boolean;
   validationErrors?: string;
   accept?: string;
+  disabled?: boolean;
 };
 
 export default function Input({
@@ -37,6 +38,7 @@ export default function Input({
   onTogglePassword,
   icon,
   accept,
+  disabled,
 }: InputProps) {
   const isPasswordField =
     type === "password" || name?.toLowerCase()?.includes("password");
@@ -63,6 +65,7 @@ export default function Input({
           placeholder={placeholder}
           onChange={onChange}
           accept={accept}
+          disabled={disabled}
         />
 
         <div className="absolute -translate-y-1/2 left-3 top-1/2 text-muted">
