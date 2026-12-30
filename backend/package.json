@@ -19,6 +19,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
     "tsx": "^4.23.17",
@@ -36,6 +37,7 @@
     "express-rate-limit": "^8.7.6",
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^11.4.1",
     "pg": "^8.23.1"
   }
 }

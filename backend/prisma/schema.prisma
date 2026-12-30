@@ -34,14 +34,23 @@ model Institution {
   name    String
   type    String
   country String
+  logo    String?
 
   ownerId String
   owner   User   @relation("InstitutionOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+
+
+  verificationToken          String?
+  verificationTokenExpiresAt DateTime?
+  isVerified                 Boolean   @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   memberships InstitutionMembership[]
+
+  @@unique([name, country])
+  @@index([ownerId])
 }
 
 model InstitutionMembership {

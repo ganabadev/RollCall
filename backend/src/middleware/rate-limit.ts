@@ -30,6 +30,11 @@ export const createAccountLimiter = createRateLimiter({
   limit: 5,
 });
 
+export const verifyEmailLimiter = createRateLimiter({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+});
+
 export const signinLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 5,

@@ -1,11 +1,13 @@
-import type { NextFunction, Request, Response } from "express";
+import type { Request, Response } from "express";
+import prisma from "../../lib/prisma.ts";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
+import { sendEmail } from "../../services/email.service.ts";
+import { verifyEmailTemplate } from "../../templates/verifyEmail.ts";
 
 const createAccount = async (req: Request, res: Response) => {
   try {
-    console.log("came here ----");
     const {
       fullName,
       email,
@@ -15,29 +17,78 @@ const createAccount = async (req: Request, res: Response) => {
       country,
       institutionLogo,
       password,
-      confirmPassword,
       recoveryEmail,
       recoveryPhone,
     } = req.body;
 
-    const user = {
-      fullName,
-      email,
-      phone,
-      password,
-      confirmPassword,
-      recoveryEmail,
-      recoveryPhone,
-    };
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [{ email }, { phone }],
+      },
+    });
 
-    const institution = {
-      name: institutionName,
-      type: institutionType,
-      country,
-      institutionLogo,
-    };
+    if (existingUser) {
+      return res.status(409).json({
+        message: "An account with this email or phone number already exists.",
+      });
+    }
+
+    const existingInstitution = await prisma.institution.findFirst({
+      where: {
+        name: institutionName,
+        country,
+      },
+    });
+
+    if (existingInstitution) {
+      return res.status(409).json({
+        message: "An institution with this name already exists.",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const token = crypto.randomBytes(32).toString("hex");
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+    await prisma.$transaction(async (tx) => {
+      const user = await tx.user.create({
+        data: {
+          fullName,
+          email,
+          phone,
+          passwordHash: hashedPassword,
+          recoveryEmail,
+          recoveryPhone,
+        },
+      });
+
+      const institution = await tx.institution.create({
+        data: {
+          name: institutionName,
+          country,
+          type: institutionType,
+          logo: institutionLogo,
+          ownerId: user.id,
+          verificationToken: hashedToken,
+          verificationTokenExpiresAt: new Date(Date.now() + 60 * 60 * 1000),
+        },
+      });
+
+      const verifyUrl = `${process.env.CLIENT_URL}/?mode=verify-email&token=${token}`;
+
+      await sendEmail({
+        to: email,
+        subject: "Verify your institution",
+        html: verifyEmailTemplate(verifyUrl),
+      });
+    });
+
+    return res.status(201).json({
+      message: "Institution created successfully. Check your email.",
+    });
   } catch (error) {
-    console.log("error");
+    console.error("Create account error:", error);
+
     return res.status(500).json({
       message:
         "An error occurred while processing your request. Please try again later.",
@@ -45,14 +96,72 @@ const createAccount = async (req: Request, res: Response) => {
   }
 };
 
-const login = async (req: Request, res: Response, next: NextFunction) => {
+const verifyEmail = async (req: Request, res: Response) => {
+  try {
+    const { token } = req.body;
+
+    if (!token || typeof token !== "string") {
+      return res.status(400).json({
+        message: "The email verification link is invalid.",
+      });
+    }
+
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+    const institution = await prisma.institution.findFirst({
+      where: {
+        verificationToken: hashedToken,
+      },
+    });
+
+    if (!institution) {
+      return res.status(400).json({
+        message: "Invalid or already-used verification token.",
+      });
+    }
+
+    if (institution.isVerified) {
+      return res.status(400).json({
+        message: "Your email has already been verified.",
+      });
+    }
+
+    if (
+      !institution.verificationTokenExpiresAt ||
+      institution.verificationTokenExpiresAt <= new Date()
+    ) {
+      return res.status(400).json({
+        message: "Your verification token has expired.",
+      });
+    }
+
+    await prisma.institution.update({
+      where: { id: institution.id },
+      data: {
+        isVerified: true,
+        verificationToken: null,
+        verificationTokenExpiresAt: null,
+      },
+    });
+
+    return res.status(200).json({
+      message: "Email verified successfully.",
+    });
+  } catch (error) {
+    console.error("Email verification error:", error);
+
+    return res.status(500).json({
+      message: "An error occurred while verifying your email.",
+    });
+  }
+};
+
+const login = async (req: Request, res: Response) => {
   try {
     const { phoneNumber, password } = req.body;
 
     // return await loginService({ phoneNumber, password, res });
-  } catch (error) {
-    return next(error);
-  }
+  } catch (error) {}
 };
 
 const refresh = async (req: Request, res: Response) => {
@@ -110,6 +219,7 @@ const resetPassword = async (req: Request, res: Response) => {
 
 export default {
   createAccount,
+  verifyEmail,
   login,
   refresh,
   logout,

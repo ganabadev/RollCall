@@ -2,47 +2,50 @@ import { Router } from "express";
 
 import {
   createAccountLimiter,
+  verifyEmailLimiter,
   signinLimiter,
   forgotPasswordLimiter,
   refreshTokenLimiter,
 } from "../../middleware/rate-limit.ts";
 
-import authController from "./auth.controller.js";
+import AuthController from "./auth.controller.js";
 
 const router = Router();
 
 router.post(
   "/createAccount",
   createAccountLimiter,
-  authController.createAccount,
+  AuthController.createAccount,
 );
 
-router.post("/login", signinLimiter, authController.login);
+router.post("/verifyEmail", verifyEmailLimiter, AuthController.verifyEmail);
 
-// router.post("/refresh", refreshTokenLimiter, authController.refresh);
+router.post("/login", signinLimiter, AuthController.login);
 
-// router.post("/logout", authController.logout);
+// router.post("/refresh", refreshTokenLimiter, AuthController.refresh);
+
+// router.post("/logout", AuthController.logout);
 
 // router.post(
 //   "/forgot-password",
 //   forgotPasswordLimiter,
-//   authController.forgotPassword,
+//   AuthController.forgotPassword,
 // );
 
 // router.post(
 //   "/reset-password",
 //   forgotPasswordLimiter,
 //   validateResetPasswordRequest,
-//   authController.resetPassword,
+//   AuthController.resetPassword,
 // );
 
 // router.post(
 //   "/change-password",
 //   authenticate,
 //   validateChangePasswordRequest,
-//   authController.changePassword,
+//   AuthController.changePassword,
 // );
 
-// router.get("/get-current-user", authenticate, authController.getCurrentUser);
+// router.get("/get-current-user", authenticate, AuthController.getCurrentUser);
 
 export default router;

@@ -36,9 +36,8 @@ const institutions = [
 const countries = ["Ghana", "Nigeria", "United States", "United Kingdom"];
 
 export default function CreateAccount() {
-  const router = useRouter();
   const [step, setStep] = useState(1);
-
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [serverErrors, setServerErrors] = useState<
     Partial<Record<keyof createAccountTypes, string>>
@@ -116,7 +115,7 @@ export default function CreateAccount() {
         recoveryPhone: false,
       });
 
-      router.replace("/dashboard");
+      router.push("/?mode=verify-email");
     },
 
     onError: (error: unknown) => {

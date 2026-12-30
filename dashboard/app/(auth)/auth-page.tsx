@@ -10,6 +10,7 @@ import Signin from "./signin";
 import CreateAccount from "./create-account";
 import ForgotPassword from "./forgot-password";
 import NewPassword from "./new-password";
+import VerifyEmail from "./verify-email";
 
 const dummyData = [
   { id: 1, label: "Less admin, more impact" },
@@ -167,6 +168,7 @@ export default function AuthPage() {
           {mode === "create-account" && <CreateAccount />}
           {mode === "forgot-password" && <ForgotPassword />}
           {mode === "new-password" && <NewPassword />}
+          {mode === "verify-email" && <VerifyEmail />}
         </div>
 
         <div className="absolute left-0 right-0 flex items-center justify-center gap-2 text-xs bottom-6 text-muted/60">

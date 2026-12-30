@@ -7,6 +7,13 @@ export const createAccountUri = async (credentials: createAccountTypes) => {
   return response.data;
 };
 
+export const verifyEmail = async (token: string) => {
+  console.log("Sending verification request:", token);
+
+  const response = await api.post("/auth/verifyEmail", { token });
+  return response.data;
+};
+
 // export const signIn = async (
 //   credentials: signInType,
 // ): Promise<SignInResponse> => {
