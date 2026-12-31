@@ -6,6 +6,15 @@ import jwt from "jsonwebtoken";
 import { sendEmail } from "../../services/email.service.ts";
 import { verifyEmailTemplate } from "../../templates/verifyEmail.ts";
 
+const isProd = process.env.NODE_ENV === "production";
+
+export const cookieOptions = {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: "lax" as const,
+  path: "/",
+};
+
 const createAccount = async (req: Request, res: Response) => {
   try {
     const {
@@ -229,12 +238,108 @@ const resendEmail = async (req: Request, res: Response) => {
   }
 };
 
-const login = async (req: Request, res: Response) => {
+const Signin = async (req: Request, res: Response) => {
   try {
-    const { phoneNumber, password } = req.body;
+    const { email, password } = req.body;
 
-    // return await loginService({ phoneNumber, password, res });
-  } catch (error) {}
+    const jwtSecret = process.env.JWT_SECRET;
+
+    if (!jwtSecret) {
+      console.error("JWT_SECRET is not configured.");
+
+      return res.status(500).json({
+        message: "An internal server error occurred.",
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const user = await prisma.user.findUnique({
+      where: {
+        email: normalizedEmail,
+      },
+      include: {
+        ownedInstitutions: {
+          select: {
+            id: true,
+            name: true,
+            type: true,
+            country: true,
+            logo: true,
+            isVerified: true,
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid email or password.",
+      });
+    }
+
+    const passwordMatch = await bcrypt.compare(password, user.passwordHash);
+
+    if (!passwordMatch) {
+      return res.status(401).json({
+        message: "Invalid email or password.",
+      });
+    }
+
+    const institution = user.ownedInstitutions[0];
+
+    if (!institution) {
+      return res.status(403).json({
+        message: "No institution is associated with this account.",
+      });
+    }
+
+    if (!institution.isVerified) {
+      return res.status(403).json({
+        message: "Please verify your institution's email before signing in.",
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        id: user.id,
+        email: user.email,
+      },
+      process.env.JWT_SECRET!,
+      { expiresIn: "4h" },
+    );
+
+    res.cookie("token", token, {
+      ...cookieOptions,
+      maxAge: 4 * 60 * 60 * 1000,
+    });
+
+    return res.status(200).json({
+      message: "Sign in successful.",
+      data: {
+        institution: {
+          id: institution.id,
+          name: institution.name,
+          type: institution.type,
+          country: institution.country,
+          logo: institution.logo,
+        },
+        user: {
+          id: user.id,
+          fullName: user.fullName,
+          email: user.email,
+          phone: user.phone,
+        },
+      },
+    });
+  } catch (error) {
+    console.error("Sign in error:", error);
+
+    return res.status(500).json({
+      message:
+        "An error occurred while processing your request. Please try again later.",
+    });
+  }
 };
 
 const refresh = async (req: Request, res: Response) => {
@@ -294,7 +399,7 @@ export default {
   createAccount,
   verifyEmail,
   resendEmail,
-  login,
+  Signin,
   refresh,
   logout,
   forgotPassword,

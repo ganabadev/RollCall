@@ -8,6 +8,11 @@ import {
   forgotPasswordLimiter,
   refreshTokenLimiter,
 } from "../../middleware/rate-limit.ts";
+import {
+  validateCreateAccountData,
+  validateSignData,
+} from "../../validators/auth-validation/auth.validation.ts";
+import { validateRequest } from "../../middleware/validateRequest.ts";
 
 import AuthController from "./auth.controller.js";
 
@@ -16,6 +21,8 @@ const router = Router();
 router.post(
   "/createAccount",
   createAccountLimiter,
+  validateCreateAccountData,
+  validateRequest,
   AuthController.createAccount,
 );
 
@@ -23,7 +30,13 @@ router.post("/verifyEmail", verifyEmailLimiter, AuthController.verifyEmail);
 
 router.post("/resendEmail", resendEmailLimiter, AuthController.resendEmail);
 
-router.post("/login", signinLimiter, AuthController.login);
+router.post(
+  "/signin",
+  signinLimiter,
+  validateSignData,
+  validateRequest,
+  AuthController.Signin,
+);
 
 // router.post("/refresh", refreshTokenLimiter, AuthController.refresh);
 

@@ -2,25 +2,16 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-// import { useQuery, useQueryClient } from "@tanstack/react-query";
-// import { getCurrentUser } from "@/util/http";
-// import { api } from "@/util/app";
-// import { AuthUser } from "@/types/auth-types";
-
-export type AuthUser = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  phoneNumber: string;
-  profilePicture: string;
-};
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { getCurrentUser } from "@/util/http";
+import { api } from "@/util/app";
+import { SignInResponse } from "@/types/auth-types";
 
 type AuthContextTypes = {
-  userData: AuthUser | null;
+  userData: SignInResponse | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (user: AuthUser) => void;
+  signin: (user: SignInResponse) => void;
   logout: () => Promise<void>;
 };
 
@@ -32,26 +23,26 @@ type AuthProviderProps = {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const router = useRouter();
-  // const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-  // const { data: userData = null, isLoading } = useQuery<AuthUser | null>({
-  //   queryKey: ["currentUser"],
-  //   queryFn: getCurrentUser,
-  //   staleTime: 5 * 60 * 1000,
-  //   retry: false,
-  // });
+  const { data: userData = null, isLoading } = useQuery<SignInResponse | null>({
+    queryKey: ["currentUser"],
+    queryFn: getCurrentUser,
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
 
-  const login = (user: AuthUser) => {
-    // queryClient.setQueryData(["currentUser"], user);
+  const signin = (user: SignInResponse) => {
+    queryClient.setQueryData(["currentUser"], user.data);
   };
 
   const logout = async () => {
     try {
-      // await api.post("/auth/signout");
+      await api.post("/auth/signout");
     } catch (error) {
       console.error("Sign-out request failed:", error);
     } finally {
-      // queryClient.clear();
+      queryClient.clear();
       router.replace("/");
       router.refresh();
     }
@@ -60,7 +51,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   return (
     <AuthContext.Provider
       value={{
-        login,
+        userData,
+        isAuthenticated: !!userData,
+        isLoading,
+        signin,
         logout,
       }}
     >

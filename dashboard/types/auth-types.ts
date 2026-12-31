@@ -11,3 +11,29 @@ export type createAccountTypes = {
   recoveryEmail: string;
   recoveryPhone: string;
 };
+
+export type signInType = {
+  email: string;
+  password: string;
+};
+
+export type UserData = {
+  institution: {
+    id: string;
+    name: string;
+    type: string;
+    country: string;
+    logo: string | null;
+  };
+  user: {
+    id: string;
+    fullName: string;
+    email: string;
+    phone: string;
+  };
+};
+
+export type SignInResponse = {
+  message: string;
+  data: UserData;
+};

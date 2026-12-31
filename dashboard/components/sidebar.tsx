@@ -133,10 +133,11 @@ export default function SideBar() {
 
       <div className="p-4 border-t border-border">
         <Button
-          // icon={<LogOut size={15} />}
-          // onClick={() => void logout()}
-          label="Log out"
-        />
+        // icon={<LogOut size={15} />}
+        // onClick={() => void logout()}
+        >
+          Log out
+        </Button>
       </div>
     </aside>
   );
