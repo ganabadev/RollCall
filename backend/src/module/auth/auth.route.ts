@@ -11,6 +11,7 @@ import {
 import {
   validateCreateAccountData,
   validateSignData,
+  validateResetPasswordData,
 } from "../../validators/auth-validation/auth.validation.ts";
 import { validateRequest } from "../../middleware/validateRequest.ts";
 
@@ -38,15 +39,17 @@ router.post(
   AuthController.Signin,
 );
 
+router.post(
+  "/forgot-password",
+  forgotPasswordLimiter,
+  validateResetPasswordData,
+  validateRequest,
+  AuthController.forgotPassword,
+);
+
 // router.post("/refresh", refreshTokenLimiter, AuthController.refresh);
 
 // router.post("/logout", AuthController.logout);
-
-// router.post(
-//   "/forgot-password",
-//   forgotPasswordLimiter,
-//   AuthController.forgotPassword,
-// );
 
 // router.post(
 //   "/reset-password",

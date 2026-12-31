@@ -39,6 +39,7 @@ export default function CreateAccount() {
   const [step, setStep] = useState(1);
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverErrors, setServerErrors] = useState<
     Partial<Record<keyof createAccountTypes, string>>
   >({});
@@ -327,6 +328,8 @@ export default function CreateAccount() {
                 }
                 onBlur={() => inputBlurHandler("password")}
                 hasError={getFieldError("password")}
+                showPassword={showPassword}
+                onTogglePassword={() => setShowPassword((prev) => !prev)}
               />
 
               <Input
@@ -341,6 +344,8 @@ export default function CreateAccount() {
                 }
                 onBlur={() => inputBlurHandler("confirmPassword")}
                 hasError={getFieldError("confirmPassword")}
+                showPassword={showConfirmPassword}
+                onTogglePassword={() => setShowConfirmPassword((prev) => !prev)}
               />
 
               <div className="flex flex-col w-full gap-4 sm:flex-row">

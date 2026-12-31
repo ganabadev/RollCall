@@ -5,6 +5,7 @@ import {
   createAccountTypes,
   signInType,
   SignInResponse,
+  forgotPasswordType,
 } from "@/types/auth-types";
 
 export const createAccountUri = async (credentials: createAccountTypes) => {
@@ -40,6 +41,11 @@ export const getCurrentUser = async (): Promise<SignInResponse | null> => {
     }
     throw error;
   }
+};
+
+export const forgotPasswordUri = async (data: forgotPasswordType) => {
+  const response = await api.post("/auth/forgot-password", data);
+  return response.data;
 };
 
 // export const signOut = async () => {

@@ -1,4 +1,8 @@
-import { createAccountTypes, signInType } from "@/types/auth-types";
+import {
+  createAccountTypes,
+  signInType,
+  forgotPasswordType,
+} from "@/types/auth-types";
 
 export const validateCreateAccountData = (
   data: createAccountTypes,
@@ -99,6 +103,20 @@ export const validateSignInData = (data: signInType) => {
         : "",
 
     password: !password ? "Password is required" : "",
+  };
+
+  return errors;
+};
+
+export const validateForgotPasswordData = (data: forgotPasswordType) => {
+  const { email } = data;
+
+  const errors = {
+    email: !email.trim()
+      ? "Email is required"
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+        ? "Incorrect email format"
+        : "",
   };
 
   return errors;

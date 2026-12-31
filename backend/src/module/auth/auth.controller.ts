@@ -5,6 +5,7 @@ import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { sendEmail } from "../../services/email.service.ts";
 import { verifyEmailTemplate } from "../../templates/verifyEmail.ts";
+import { resetPasswordTemplate } from "../../templates/resetPassword.ts";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -355,15 +356,69 @@ const logout = async (req: Request, res: Response) => {
 };
 
 const forgotPassword = async (req: Request, res: Response) => {
-  const { email } = req.body;
+  try {
+    const { email } = req.body;
 
-  //   await forgotPasswordService({ email });
+    const normalizedEmail = email.trim().toLowerCase();
 
-  return res.status(200).json({
-    success: true,
-    message:
-      "If an account matches that email address, password reset instructions have been sent.",
-  });
+    const genericResponse = {
+      message: "Password reset link sent if the email exists.",
+    };
+
+    const user = await prisma.user.findUnique({
+      where: {
+        email: normalizedEmail,
+      },
+    });
+
+    if (!user) {
+      return res.status(200).json(genericResponse);
+    }
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(resetToken)
+      .digest("hex");
+
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+
+    await prisma.user.update({
+      where: {
+        id: user.id,
+      },
+      data: {
+        resetPasswordToken: hashedToken,
+        resetPasswordExpiresAt: expiresAt,
+      },
+    });
+
+    const clientUrl = process.env.CLIENT_URL;
+
+    if (!clientUrl) {
+      throw new Error("CLIENT_URL is not configured.");
+    }
+
+    const resetUrl = new URL("/", clientUrl);
+    resetUrl.searchParams.set("mode", "new-password");
+    resetUrl.searchParams.set("token", resetToken);
+
+    await sendEmail({
+      to: user.email,
+      subject: "Reset your RollCall password",
+      html: resetPasswordTemplate(resetUrl.toString()),
+    });
+
+    return res.status(200).json(genericResponse);
+  } catch (error) {
+    console.error("Forgot password error:", error);
+
+    return res.status(500).json({
+      message:
+        "An error occurred while processing your request. Please try again later.",
+    });
+  }
 };
 
 const resetPassword = async (req: Request, res: Response) => {

@@ -104,3 +104,13 @@ export const validateSignData = [
 
   body("password").notEmpty().withMessage("Password is required"),
 ];
+
+export const validateResetPasswordData = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage("Incorrect email format"),
+];

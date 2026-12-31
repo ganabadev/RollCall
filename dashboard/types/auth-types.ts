@@ -37,3 +37,7 @@ export type SignInResponse = {
   message: string;
   data: UserData;
 };
+
+export type forgotPasswordType = {
+  email: string;
+};
