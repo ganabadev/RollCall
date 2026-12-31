@@ -5,11 +5,10 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { verifyEmail } from "@/util/http";
+import { verifyEmail, resendEmail } from "@/util/http";
 import Loader from "@/components/shared/loader";
 
 import Button from "@/components/shared/button";
-import Image from "next/image";
 
 import { MailCheck, AlertCircle } from "lucide-react";
 
@@ -18,6 +17,7 @@ type VerificationState = "idle" | "verifying" | "success" | "error";
 export default function VerifyEmail() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
+  const email = searchParams.get("email");
 
   const [status, setStatus] = useState<VerificationState>("idle");
 
@@ -36,7 +36,6 @@ export default function VerifyEmail() {
   });
 
   useEffect(() => {
-    console.log("checking token", token);
     if (!token) return;
 
     setStatus("verifying");
@@ -44,7 +43,32 @@ export default function VerifyEmail() {
     mutate(token);
   }, [token, mutate]);
 
-  const resendVerificationEmailHandler = () => {};
+  const { mutate: resendEmailMutate, isPending: isResending } = useMutation({
+    mutationFn: resendEmail,
+
+    onSuccess: (data) => {
+      toast.success(data.message);
+    },
+
+    onError: (error: any) => {
+      const message =
+        error?.response?.data?.message ||
+        "Unable to resend verification email.";
+
+      toast.error(message);
+    },
+  });
+
+  const resendVerificationEmailHandler = () => {
+    if (!email) {
+      toast.error("Unable to retrieve your email address.");
+      return;
+    }
+
+    if (isResending) return;
+
+    resendEmailMutate(email);
+  };
 
   return (
     <div className="flex items-center justify-center p-6">
@@ -53,12 +77,16 @@ export default function VerifyEmail() {
           className={`rounded-2xl border ${status === "success" ? "border-none" : "border-gray-200 bg-white p-8 shadow-sm "}`}
         >
           {status === "verifying" && (
-            <div className="text-center">
-              <Loader />
+            <div className="text-center space-y-4">
+              <div className="flex justify-center items-center">
+                <Loader />
+              </div>
 
-              <h1 className="mt-2 text-2xl font-bold">Verifying Email</h1>
+              <h1 className="mt-2 text-2xl text-primary font-bold">
+                Verifying Email
+              </h1>
 
-              <p className="mt-2 text-gray-500">
+              <p className="mt-2 text-muted text-sm">
                 Please wait while we verify your account.
               </p>
             </div>
@@ -84,7 +112,7 @@ export default function VerifyEmail() {
               <div className="w-full pt-2">
                 <Button>
                   <Link
-                    href="/sign-in"
+                    href="/"
                     className="flex items-center justify-center w-full"
                   >
                     Continue to Sign In
@@ -117,18 +145,22 @@ export default function VerifyEmail() {
 
               <h1 className="text-2xl font-bold">Check Your Email</h1>
 
-              <p className="text-gray-500">
+              <p className="text-muted">
                 We've sent a verification link to your email address.
               </p>
 
               <div>
-                <Button onClick={resendVerificationEmailHandler}>
-                  Resend Email
+                <Button
+                  isLoading={isResending}
+                  disabled={isResending || !email}
+                  onClick={resendVerificationEmailHandler}
+                >
+                  Resend Verification Email
                 </Button>
               </div>
 
               <div>
-                <Link href="/sign-in" className="font-medium text-primary">
+                <Link href="/" className="text-primary text-xs">
                   Back to Sign In
                 </Link>
               </div>

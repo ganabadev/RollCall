@@ -35,6 +35,11 @@ export const verifyEmailLimiter = createRateLimiter({
   limit: 5,
 });
 
+export const resendEmailLimiter = createRateLimiter({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+});
+
 export const signinLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 5,

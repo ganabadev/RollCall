@@ -156,6 +156,79 @@ const verifyEmail = async (req: Request, res: Response) => {
   }
 };
 
+const resendEmail = async (req: Request, res: Response) => {
+  try {
+    const { email } = req.body;
+
+    console.log("came here ---", email);
+
+    if (!email || typeof email !== "string") {
+      return res.status(400).json({
+        message: "A valid email address is required.",
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const genericResponse = {
+      message:
+        "If an eligible account exists, a verification email will be sent.",
+    };
+
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        email: normalizedEmail,
+      },
+    });
+
+    if (!existingUser) {
+      return res.status(200).json(genericResponse);
+    }
+
+    const institution = await prisma.institution.findFirst({
+      where: {
+        ownerId: existingUser.id,
+      },
+    });
+
+    if (!institution || institution.isVerified) {
+      return res.status(200).json(genericResponse);
+    }
+
+    const token = crypto.randomBytes(32).toString("hex");
+
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+
+    await prisma.institution.update({
+      where: {
+        id: institution.id,
+      },
+      data: {
+        verificationToken: hashedToken,
+        verificationTokenExpiresAt: expiresAt,
+      },
+    });
+
+    const verifyUrl = `${process.env.CLIENT_URL}/?mode=verify-email&token=${token}`;
+
+    await sendEmail({
+      to: normalizedEmail,
+      subject: "Verify your institution",
+      html: verifyEmailTemplate(verifyUrl),
+    });
+
+    return res.status(200).json(genericResponse);
+  } catch (error) {
+    console.error("Resend email error:", error);
+
+    return res.status(500).json({
+      message: "Unable to resend verification email. Please try again later.",
+    });
+  }
+};
+
 const login = async (req: Request, res: Response) => {
   try {
     const { phoneNumber, password } = req.body;
@@ -220,6 +293,7 @@ const resetPassword = async (req: Request, res: Response) => {
 export default {
   createAccount,
   verifyEmail,
+  resendEmail,
   login,
   refresh,
   logout,

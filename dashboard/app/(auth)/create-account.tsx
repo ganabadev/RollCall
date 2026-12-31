@@ -115,7 +115,11 @@ export default function CreateAccount() {
         recoveryPhone: false,
       });
 
-      router.push("/?mode=verify-email");
+      // router.push("/?mode=verify-email");
+
+      router.push(
+        `/?mode=verify-email&email=${encodeURIComponent(createAccount.email)}`,
+      );
     },
 
     onError: (error: unknown) => {

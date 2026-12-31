@@ -3,6 +3,7 @@ import { Router } from "express";
 import {
   createAccountLimiter,
   verifyEmailLimiter,
+  resendEmailLimiter,
   signinLimiter,
   forgotPasswordLimiter,
   refreshTokenLimiter,
@@ -19,6 +20,8 @@ router.post(
 );
 
 router.post("/verifyEmail", verifyEmailLimiter, AuthController.verifyEmail);
+
+router.post("/resendEmail", resendEmailLimiter, AuthController.resendEmail);
 
 router.post("/login", signinLimiter, AuthController.login);
 
