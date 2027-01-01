@@ -37,6 +37,7 @@ export default function NewPassword() {
     mutationFn: newPasswordUri,
 
     onSuccess: (data) => {
+      toast.success(data.message);
       setNewPasswordData({
         password: "",
         confirmPassword: "",
@@ -47,12 +48,13 @@ export default function NewPassword() {
         confirmPassword: false,
       });
 
-      router.push("/dashboard");
+      setTimeout(() => {
+        router.replace("/");
+      }, 1500);
     },
 
     onError: (error: unknown) => {
       toast.error(getErrorMessage(error));
-
       setServerErrors((error as any)?.response?.data?.errors || {});
     },
   });

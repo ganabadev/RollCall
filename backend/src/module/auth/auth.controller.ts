@@ -423,7 +423,6 @@ const forgotPassword = async (req: Request, res: Response) => {
 
 const newPassword = async (req: Request, res: Response) => {
   const { token, password } = req.body;
-  console.log(req.body);
 
   if (!token) {
     return res.status(400).json({
@@ -431,9 +430,11 @@ const newPassword = async (req: Request, res: Response) => {
     });
   }
 
+  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
   const user = await prisma.user.findFirst({
     where: {
-      resetPasswordToken: token,
+      resetPasswordToken: hashedToken,
       resetPasswordExpiresAt: {
         gt: new Date(),
       },
