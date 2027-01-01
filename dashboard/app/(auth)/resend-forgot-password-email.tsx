@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
@@ -9,7 +8,6 @@ import { MailCheck } from "lucide-react";
 import Button from "@/components/shared/button";
 import { forgotPasswordUri } from "@/util/http";
 import { getErrorMessage } from "@/util/app";
-import { forgotPasswordType } from "@/types/auth-types";
 
 type PasswordResetSentProps = {
   email: string;
@@ -49,8 +47,6 @@ export default function PasswordResetSent({ email }: PasswordResetSentProps) {
           If an account exists with this email address, we'll send you a
           password reset link shortly.
         </p>
-
-        <p className="text-sm font-semibold text-primary">{email}</p>
       </div>
 
       <div className="w-full pt-2">
@@ -67,7 +63,7 @@ export default function PasswordResetSent({ email }: PasswordResetSentProps) {
         Don't see the email? Check your spam or junk folder.
       </p>
 
-      <Link href="/" className="text-sm font-bold text-primary hover:underline">
+      <Link href="/" className="text-sm text-primary">
         Back to Sign In
       </Link>
     </div>

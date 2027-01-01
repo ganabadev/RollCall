@@ -139,7 +139,7 @@ export default function ForgotPassword() {
 
       <div className="flex items-center justify-center gap-4 text-xs cursor-pointer text-muted hover:text-primary md:text-sm">
         <MoveLeft size={15} />
-        <Link href="/" className="font-bold text-primary">
+        <Link href="/" className="text-primary">
           Back to sign in
         </Link>
       </div>

@@ -2,6 +2,7 @@ import {
   createAccountTypes,
   signInType,
   forgotPasswordType,
+  newPasswordTypes,
 } from "@/types/auth-types";
 
 export const validateCreateAccountData = (
@@ -116,6 +117,34 @@ export const validateForgotPasswordData = (data: forgotPasswordType) => {
       ? "Email is required"
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
         ? "Incorrect email format"
+        : "",
+  };
+
+  return errors;
+};
+
+export const validateNewPasswordData = (data: newPasswordTypes) => {
+  const { password, confirmPassword } = data;
+
+  const errors = {
+    password: !password
+      ? "Password is required"
+      : password.length < 8
+        ? "Password must be at least 8 characters long"
+        : !/[A-Z]/.test(password)
+          ? "Password must contain at least one uppercase letter"
+          : !/[a-z]/.test(password)
+            ? "Password must contain at least one lowercase letter"
+            : !/[0-9]/.test(password)
+              ? "Password must contain at least one number"
+              : !/[\W_]/.test(password)
+                ? "Password must contain at least one special character"
+                : "",
+
+    confirmPassword: !confirmPassword
+      ? "Confirm password is required"
+      : confirmPassword !== password
+        ? "Passwords do not match"
         : "",
   };
 

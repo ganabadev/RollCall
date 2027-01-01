@@ -51,6 +51,11 @@ export const forgotPasswordLimiter = createRateLimiter({
   limit: 3,
 });
 
+export const newPasswordLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  limit: 3,
+});
+
 export const resetPasswordLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   limit: 5,

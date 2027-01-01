@@ -41,3 +41,8 @@ export type SignInResponse = {
 export type forgotPasswordType = {
   email: string;
 };
+
+export type newPasswordTypes = {
+  password: string;
+  confirmPassword: string;
+};

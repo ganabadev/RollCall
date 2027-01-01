@@ -114,3 +114,7 @@ export const validateResetPasswordData = [
     .isEmail()
     .withMessage("Incorrect email format"),
 ];
+
+export const validateNewPasswordData = [
+  body("password").notEmpty().withMessage("Password is required"),
+];

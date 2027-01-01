@@ -421,34 +421,48 @@ const forgotPassword = async (req: Request, res: Response) => {
   }
 };
 
-const resetPassword = async (req: Request, res: Response) => {
+const newPassword = async (req: Request, res: Response) => {
   const { token, password } = req.body;
+  console.log(req.body);
 
-  //   return await resetPasswordService({ token, password, res });
+  if (!token) {
+    return res.status(400).json({
+      message: "The password reset link is invalid or has expired.",
+    });
+  }
+
+  const user = await prisma.user.findFirst({
+    where: {
+      resetPasswordToken: token,
+      resetPasswordExpiresAt: {
+        gt: new Date(),
+      },
+    },
+  });
+
+  if (!user) {
+    return res.status(400).json({
+      message: "The password reset link is invalid or has expired.",
+    });
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12);
+
+  await prisma.user.update({
+    where: {
+      id: user.id,
+    },
+    data: {
+      passwordHash,
+      resetPasswordToken: null,
+      resetPasswordExpiresAt: null,
+    },
+  });
+
+  return res.status(200).json({
+    message: "Your password has been reset successfully. You can now sign in.",
+  });
 };
-
-// const changePassword = async (req: AuthRequest, res: Response) => {
-//   if (!req.user) {
-//     throw new AppError(401, "UNAUTHENTICATED", "Authentication required.");
-//   }
-
-//   const { currentPassword, newPassword } = req.body;
-
-//   return await changePasswordService({
-//     userId: req.user.id,
-//     currentPassword,
-//     newPassword,
-//     res,
-//   });
-// };
-
-// const getCurrentUser = async (req: AuthRequest, res: Response) => {
-//   if (!req.user) {
-//     throw new AppError(401, "UNAUTHENTICATED", "Authentication required.");
-//   }
-
-//   return await getCurrentUserService({ authUser: req.user, res });
-// };
 
 export default {
   createAccount,
@@ -458,7 +472,6 @@ export default {
   refresh,
   logout,
   forgotPassword,
-  resetPassword,
-  //   changePassword,
+  newPassword,
   //   getCurrentUser,
 };

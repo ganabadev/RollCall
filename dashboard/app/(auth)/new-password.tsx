@@ -1,11 +1,118 @@
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
 import Link from "next/link";
+import { toast } from "react-toastify";
+import { useMutation } from "@tanstack/react-query";
+import { newPasswordUri } from "@/util/http";
+import { getErrorMessage } from "@/util/app";
 
 import Input from "@/components/shared/input";
 import Button from "@/components/shared/button";
+import { newPasswordTypes } from "@/types/auth-types";
+import { validateNewPasswordData } from "@/validation/auth-validation";
 
 import { LockKeyhole, MoveLeft, ShieldCheck, KeyRound } from "lucide-react";
 
 export default function NewPassword() {
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token");
+  const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [serverErrors, setServerErrors] = useState<
+    Partial<Record<keyof newPasswordTypes, string>>
+  >({});
+
+  const [newPasswordData, setNewPasswordData] = useState<newPasswordTypes>({
+    password: "",
+    confirmPassword: "",
+  });
+
+  const [didEdit, setDidEdit] = useState({
+    password: false,
+    confirmPassword: false,
+  });
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: newPasswordUri,
+
+    onSuccess: (data) => {
+      setNewPasswordData({
+        password: "",
+        confirmPassword: "",
+      });
+
+      setDidEdit({
+        password: false,
+        confirmPassword: false,
+      });
+
+      router.push("/dashboard");
+    },
+
+    onError: (error: unknown) => {
+      toast.error(getErrorMessage(error));
+
+      setServerErrors((error as any)?.response?.data?.errors || {});
+    },
+  });
+
+  const validationErrors = validateNewPasswordData(newPasswordData);
+
+  const getFieldError = (field: keyof newPasswordTypes) => {
+    if (didEdit[field]) {
+      return validationErrors[field];
+    }
+
+    return serverErrors[field];
+  };
+
+  const inputBlurHandler = (identifier: keyof newPasswordTypes) => {
+    setDidEdit((prev) => ({
+      ...prev,
+      [identifier]: true,
+    }));
+  };
+
+  const inputChangeHandler = (
+    inputIdentifier: keyof newPasswordTypes,
+    value: string,
+  ) => {
+    setNewPasswordData((prev) => ({
+      ...prev,
+      [inputIdentifier]: value,
+    }));
+
+    setDidEdit((prev) => ({
+      ...prev,
+      [inputIdentifier]: false,
+    }));
+
+    setServerErrors((prev) => ({
+      ...prev,
+      [inputIdentifier]: "",
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const validationErrors = validateNewPasswordData(newPasswordData);
+
+    setDidEdit({
+      password: true,
+      confirmPassword: true,
+    });
+
+    if (Object.values(validationErrors).some((error) => error !== "")) {
+      return;
+    }
+
+    mutate({
+      ...newPasswordData,
+      token,
+    });
+  };
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-center w-10 h-10 rounded-md bg-primary/10">
@@ -19,21 +126,41 @@ export default function NewPassword() {
         </p>
       </div>
 
-      <Input
-        icon={<LockKeyhole size={15} />}
-        type="password"
-        label="New password"
-        placeholder="Enter new password"
-      />
+      <form onSubmit={handleSubmit} className="space-y-8">
+        <Input
+          icon={<LockKeyhole size={15} />}
+          type="password"
+          label="New password"
+          placeholder="Enter new password"
+          name="password"
+          value={newPasswordData.password}
+          onChange={(event) =>
+            inputChangeHandler("password", event?.target.value)
+          }
+          onBlur={() => inputBlurHandler("password")}
+          hasError={getFieldError("password")}
+          showPassword={showPassword}
+          onTogglePassword={() => setShowPassword((prev) => !prev)}
+        />
 
-      <Input
-        icon={<LockKeyhole size={15} />}
-        type="password"
-        label="Confirm password"
-        placeholder="Confirm new password"
-      />
+        <Input
+          icon={<LockKeyhole size={15} />}
+          type="password"
+          label="Confirm password"
+          placeholder="Confirm new password"
+          name="password"
+          value={newPasswordData.confirmPassword}
+          onChange={(event) =>
+            inputChangeHandler("confirmPassword", event?.target.value)
+          }
+          onBlur={() => inputBlurHandler("confirmPassword")}
+          hasError={getFieldError("confirmPassword")}
+          showPassword={showConfirmPassword}
+          onTogglePassword={() => setShowConfirmPassword((prev) => !prev)}
+        />
 
-      <Button>Reset Password</Button>
+        <Button isLoading={isPending}>Reset Password</Button>
+      </form>
 
       <div className="flex items-center justify-center gap-4 text-xs cursor-pointer text-muted hover:text-primary md:text-sm">
         <MoveLeft size={15} />

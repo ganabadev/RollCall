@@ -6,21 +6,22 @@ import {
   signInType,
   SignInResponse,
   forgotPasswordType,
+  newPasswordTypes,
 } from "@/types/auth-types";
 
 export const createAccountUri = async (credentials: createAccountTypes) => {
-  const response = await api.post("/auth/createAccount", credentials);
+  const response = await api.post("/auth/create-account", credentials);
   return response.data;
 };
 
 export const verifyEmail = async (token: string) => {
-  const response = await api.post("/auth/verifyEmail", { token });
+  const response = await api.post("/auth/verify-email", { token });
   return response.data;
 };
 
 export const resendEmail = async (email: string) => {
   console.log("checking email at http", email);
-  const response = await api.post("/auth/resendEmail", { email });
+  const response = await api.post("/auth/resend-email", { email });
   return response.data;
 };
 
@@ -33,7 +34,7 @@ export const signInUri = async (
 
 export const getCurrentUser = async (): Promise<SignInResponse | null> => {
   try {
-    const response = await api.get("/auth/getCurrentUser");
+    const response = await api.get("/auth/get-current-user");
     return response.data.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
@@ -45,6 +46,11 @@ export const getCurrentUser = async (): Promise<SignInResponse | null> => {
 
 export const forgotPasswordUri = async (data: forgotPasswordType) => {
   const response = await api.post("/auth/forgot-password", data);
+  return response.data;
+};
+
+export const newPasswordUri = async (credentials: newPasswordTypes) => {
+  const response = await api.post("/auth/new-password", credentials);
   return response.data;
 };
 
