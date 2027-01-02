@@ -46,3 +46,7 @@ export type newPasswordTypes = {
   password: string;
   confirmPassword: string;
 };
+
+export type newPasswordRequestTypes = newPasswordTypes & {
+  token: string;
+};

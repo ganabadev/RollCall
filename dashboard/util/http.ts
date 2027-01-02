@@ -6,7 +6,7 @@ import {
   signInType,
   SignInResponse,
   forgotPasswordType,
-  newPasswordTypes,
+  newPasswordRequestTypes,
 } from "@/types/auth-types";
 
 export const createAccountUri = async (credentials: createAccountTypes) => {
@@ -49,8 +49,13 @@ export const forgotPasswordUri = async (data: forgotPasswordType) => {
   return response.data;
 };
 
-export const newPasswordUri = async (credentials: newPasswordTypes) => {
+export const newPasswordUri = async (credentials: newPasswordRequestTypes) => {
   const response = await api.post("/auth/new-password", credentials);
+  return response.data;
+};
+
+export const verifyTokenUri = async (token: string) => {
+  const response = await api.post("/auth/verify-reset-token", token);
   return response.data;
 };
 

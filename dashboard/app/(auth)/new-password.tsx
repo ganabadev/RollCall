@@ -99,6 +99,11 @@ export default function NewPassword() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (!token) {
+      toast.error("Invalid or expired password reset link.");
+      return;
+    }
+
     const validationErrors = validateNewPasswordData(newPasswordData);
 
     setDidEdit({
@@ -115,6 +120,7 @@ export default function NewPassword() {
       token,
     });
   };
+
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-center w-10 h-10 rounded-md bg-primary/10">

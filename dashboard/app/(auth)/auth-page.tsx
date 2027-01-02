@@ -11,6 +11,7 @@ import CreateAccount from "./create-account";
 import ForgotPassword from "./forgot-password";
 import NewPassword from "./new-password";
 import VerifyEmail from "./verify-email";
+import RequireResetToken from "./require-reset-token";
 
 const dummyData = [
   { id: 1, label: "Less admin, more impact" },
@@ -167,7 +168,11 @@ export default function AuthPage() {
           {mode === "signin" && <Signin />}
           {mode === "create-account" && <CreateAccount />}
           {mode === "forgot-password" && <ForgotPassword />}
-          {mode === "new-password" && <NewPassword />}
+          {mode === "new-password" && (
+            <RequireResetToken>
+              <NewPassword />
+            </RequireResetToken>
+          )}
           {mode === "verify-email" && <VerifyEmail />}
         </div>
 
